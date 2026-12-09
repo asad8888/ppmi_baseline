@@ -174,8 +174,12 @@ The notebook uses all 582 rows with imputation. It fills missing variant dosages
 
 ## 5. Figures
 
-- Selected RNA, SBR, motor total, MRI volume, DTI FA, and PRS distributions. [Figure 3](images/fig3_key_distributions.png)
-- Motor item means and PD/Control counts for selected imaging subsets. [Figure 5](images/fig5_updrs_cohort.png)
-- Selected FreeSurfer volume distributions and DTI metrics for the six substantia nigra ROIs. [Figure 6](images/fig6_mri_dti.png)
+- Selected RNA, SBR, motor total, MRI volume, DTI FA, and PRS distributions. ![Figure 3](images/fig3_key_distributions.png)
+- Motor item means and PD/Control counts for selected imaging subsets. ![Figure 5](images/fig5_updrs_cohort.png)
+- Selected FreeSurfer volume distributions and DTI metrics for the six substantia nigra ROIs. ![Figure 6](images/fig6_mri_dti.png)
 
-Figures 1 and 2 use older group labels, including a 76-field MRI QC grouping that contains acquisition and visit metadata. Figure 1 also labels PRS allele dosages as weights and counts the DTI reference regions among the ROIs. Use the inventory and coverage tables above for MRIQC and the other audited counts. Figure 4 labels carrier frequency with minor allele frequency thresholds. Carrier proportion and allele frequency use different denominators. [Figure 1](images/fig1_modality_coverage.png), [Figure 2](images/fig2_dtype_missing.png), [Figure 4](images/fig4_variants_missing.png)
+Figures 1 and 2 use older group labels, including a 76-field MRI QC grouping that contains acquisition and visit metadata. Figure 1 also labels PRS allele dosages as weights and counts the DTI reference regions among the ROIs. Use the inventory and coverage tables above for MRIQC and the other audited counts. Figure 4 labels carrier frequency with minor allele frequency thresholds. Carrier proportion and allele frequency use different denominators.
+
+![Figure 1](images/fig1_modality_coverage.png)
+![Figure 2](images/fig2_dtype_missing.png)
+![Figure 4](images/fig4_variants_missing.png)
