@@ -1,190 +1,169 @@
-# Experiments
+# Balanced PD classification pilot
 
-## balanced_pd_classification.ipynb
+This experiment compares seven model configurations on cross-sectional PD versus Control classification. It uses the same selected features as the earlier pilot and corrects genotype handling and input preprocessing. The saved run completed 20 evaluations across two settings, including three controls per setting. [Executed Kaggle notebook](balanced_pd_classification.ipynb) · [Aggregate results](aggregate_results.csv)
 
-Balanced-cohort PD vs Control classification on the PPMI baseline multimodal extract. This is a follow-up to an earlier unbalanced pilot; the key change is downsampling the PD majority class to 189:189 before splitting, so all models train and are evaluated on equal class sizes.
+## Cohorts and shared splits
 
----
+| Property | Earlier pilot | Balanced pilot |
+|---|---:|---:|
+| Participants | 582 | 378 |
+| PD | 393 | 189 |
+| Control | 189 | 189 |
+| Class balancing | None | Sex-matched random undersampling |
+| Missing variant dosage treatment | Zero | Training-set mode |
+| Setting A features | 179 | 179 |
+| Setting B features | 123 | 123 |
 
-## Task
-
-Binary classification: PD (1) vs Control (0). Cross-sectional, single baseline visit.  
-Test set: 76 participants — 38 PD, 38 Control.
-
----
-
-## Cohort and split
-
-The original extract is unbalanced (393 PD, 189 Control). Sex-stratified matching pairs each control with one PD participant of the same recorded sex, yielding 189 matched pairs (66 female, 123 male). The 378 matched participants are then split stratified by sex.
+The notebook retains all 189 controls and samples one PD participant per control within recorded sex without replacement. Whole pairs stay together and are split stratified by recorded sex. Each split has identical sex counts across labels, and every model uses the same split.
 
 | Partition | Total | Control | PD | Female pairs | Male pairs |
-|---|---|---|---|---|---|
+|---|---:|---:|---:|---:|---:|
 | Train | 240 | 120 | 120 | 42 | 78 |
 | Validation | 62 | 31 | 31 | 11 | 20 |
 | Test | 76 | 38 | 38 | 13 | 25 |
 
-Ancestry (EUR/AFR/EAS/OTHER, inferred from PRS) was not used as a matching variable but checked as a balance audit — distribution was comparable across groups.
+Project 9001 inferred ancestry was audited across the matched cohort. It was excluded from matching to avoid conditioning on availability of a genetic record. Age and site were unavailable in the master CSV.
 
----
+| Inferred ancestry | Control | PD |
+|---|---:|---:|
+| AFR | 9 | 3 |
+| EAS | 0 | 2 |
+| EUR | 175 | 171 |
+| OTHER | 3 | 7 |
+| Missing | 2 | 6 |
 
-## Feature settings
+Both groups are predominantly EUR. The counts document remaining differences, and residual population stratification can affect the genetic results.
 
-| Setting | Modalities | Features | Notes |
-|---|---|---|---|
-| A | RNA + PRS + Variants + DaTSCAN + MRI + DTI + Motor | 179 | Includes diagnostic proxies |
-| B | PRS + Variants + MRI + DTI | 123 | Genuinely independent biomarkers only |
+## Feature settings and preprocessing
 
-Setting B excludes DaTSCAN SBR (dopaminergic imaging used for PPMI eligibility) and UPDRS3 motor scores (clinical manifestation of disease) — both leak diagnosis. Setting A AUC near 1.0 is expected by design; Setting B is the informative setting.
+| Group | Setting A | Setting B |
+|---|---:|---:|
+| RNA expression | 12 | 0 |
+| PRS (six scores and five ancestry PCs) | 11 | 11 |
+| Variant dosages | 72 | 72 |
+| DaTSCAN SBR | 11 | 0 |
+| FreeSurfer volumes | 16 | 16 |
+| DTI (six substantia nigra ROIs per metric) | 24 | 24 |
+| MDS-UPDRS III item ratings | 33 | 0 |
+| **Total** | **179** | **123** |
 
-**Missingness:** Most participants have incomplete data — only 26/240 training rows are fully complete in Setting A. All models receive imputed + scaled inputs; imputer and scaler are fit on training rows only.
+Setting A uses all seven selected feature groups. Motor ratings capture signs used in clinical characterization, and dopaminergic imaging informed original PPMI cohort eligibility. Both create diagnostic circularity in this case-control task. Setting B excludes those identified diagnostic proxies and the 12 RNA features shortlisted from the same cohort. The appendix on integration provenance describes what is known about the shortlist. [PPMI original cohort methods](https://onlinelibrary.wiley.com/doi/10.1002/acn3.644) · [Integration provenance](../dataset/integration_provenance.md)
 
-| Feature group | Complete (Control / 189) | Complete (PD / 189) |
-|---|---|---|
-| RNA | 189 | 189 |
-| PRS | 187 | 183 |
-| Variants | 179 | 175 |
-| DaTSCAN | 93 | 104 |
-| MRI | 156 | 161 |
-| DTI | 51 | 55 |
-| Motor | 187 | 189 |
+![Shared cohort, preprocessing and evaluation](images/arch_pipeline.png)
 
----
+All primary models receive the same numerical values for a given setting. The training set supplies modes for missing variant dosages and medians for the other features. Standard scaling applies to the other features after median imputation. Observed dosages retain 0/1/2, and TransTab receives the original feature names. Mode imputation can attenuate rare-variant signals. The missingness-only control uses one pre-imputation binary indicator for each selected feature.
 
-## Pipeline
+| Setting | Complete in full extract | Complete in train | Complete in validation | Complete in test |
+|---|---:|---:|---:|---:|
+| A | 74/582 | 26/240 | 10/62 | 8/76 |
+| B | 160/582 | 62/240 | 18/62 | 18/76 |
 
-![Pipeline overview](images/arch_pipeline.png)
+In the matched cohort, all 24 selected DTI values are available for 51 controls and 55 PD participants. The experiment uses the same 76 test participants for both settings, including participants with incomplete inputs.
 
-The same train/val/test index sets are used for all models and both settings. Variant columns (allele dosage 0/1/2) are imputed with the training mode; all other columns use the training median. StandardScaler is applied after imputation.
+## Model configurations
 
----
+The random seed is `42`. A probability strictly above `0.5` is classified as PD, with exact ties assigned to Control. No model uses explicit class weighting. The dummy selects Control in the balanced training tie.
 
-## Models
+| Model | Executed configuration |
+|---|---|
+| Logistic Regression | L2, `C=0.1`, `max_iter=2000` |
+| Random Forest | `n_estimators=500`, `min_samples_leaf=3`, default `max_features='sqrt'` |
+| XGBoost | `n_estimators=500`, `learning_rate=0.05`, `max_depth=5`, `subsample=0.8`, `colsample_bytree=0.8`, `eval_metric='logloss'` |
+| LightGBM | `n_estimators=500`, `learning_rate=0.05`, `num_leaves=31`, `min_child_samples=10`, `subsample=0.8`, `colsample_bytree=0.8` |
+| Most frequent (dummy) | `DummyClassifier(strategy='most_frequent')` |
+| Missingness only (LogReg) | Logistic regression with `C=0.1`, `max_iter=2000`, and binary missingness inputs |
 
-### Classical baselines
-- **Logistic Regression** — L2, `C=1`, `max_iter=1000`, `class_weight='balanced'`
-- **Random Forest** — 300 trees, `max_features='sqrt'`, `class_weight='balanced'`
-- **XGBoost** — 300 trees, `learning_rate=0.05`, `max_depth=4`, `scale_pos_weight=1`
-- **LightGBM** — 300 trees, `learning_rate=0.05`, `num_leaves=31`, `class_weight='balanced'`
-
-Controls:
-- **Most frequent (dummy)** — always predicts Control (balanced training → AUC=0.5 baseline)
-- **Missingness only (LogReg)** — binary indicator per feature (1=missing) fed to LogReg; measures signal from the missingness pattern alone
+LightGBM leaves `subsample_freq` at its default of 0, so setting `subsample=0.8` does not activate row subsampling in this run. [LightGBM 4.6.0 classifier](https://lightgbm.readthedocs.io/en/v4.6.0/pythonapi/lightgbm.LGBMClassifier.html)
 
 ### TabPFN v2
 
-![TabPFN architecture](images/arch_tabpfn.png)
+![TabPFN v2 in-context classification](images/arch_tabpfn.png)
 
-TabPFN is a Prior-Data Fitted Network that performs in-context learning — no gradient steps at inference time. The frozen transformer (trained offline on synthetic tabular data sampled from a Bayesian prior) attends to the entire training set alongside each test query and outputs a posterior predictive distribution. This notebook uses 4 ensemble members and `ignore_pretraining_limits=True` because both settings exceed ~100 features.
+TabPFN v2 performs in-context classification with its downloaded pretrained checkpoint. The frozen model uses labeled training examples as context for test predictions. The run uses four estimators, `random_state=42`, and the default pretraining guards. Prior Labs lists support for up to 500 features for TabPFN v2, which covers both settings. [TabPFN model reference](https://docs.priorlabs.ai/models) · [TabPFN 2.0.9](https://pypi.org/project/tabpfn/2.0.9/)
 
 ### TransTab (Supervised)
 
-![TransTab Supervised architecture](images/arch_transtab_supervised.png)
+![TransTab numerical encoding and binary classification](images/arch_transtab_supervised.png)
 
-TransTab tokenises both column names (via a BERT sub-word tokeniser) and their values (a linear projection), concatenates the embeddings per column, and passes the full sequence plus a CLS token through a stack of transformer layers. The final CLS embedding is fed to a 2-class MLP head trained end-to-end with cross-entropy loss. Early stopping on validation AUC with patience 10, up to 50 epochs.
+TransTab 0.0.5 tokenizes column names with the BERT tokenizer and averages the token embeddings using a padding mask. For a numerical field it scales the resulting column embedding by the field value, adds a learned bias, and projects it to the encoder space. All selected fields, including dosages, take this numerical path. The transformer contextualizes the sequence with a CLS token. A layer-normalized CLS embedding feeds a linear head that returns one logit. Training uses binary cross-entropy with logits, and inference applies a sigmoid. The tokenizer supplies vocabulary, while the experiment initializes and trains the tabular model locally. [TransTab paper](https://arxiv.org/abs/2205.09328) · [TransTab 0.0.5](https://pypi.org/project/transtab/0.0.5/)
 
-Training details: `hidden_dim=128`, `num_layer=3`, `num_attention_head=8`, `dropout=0.1`, Adam optimiser.
+The model uses width 128, three layers, eight attention heads and dropout 0.1. Training uses Adam, learning rate `1e-4`, batch size 64, validation AUC, patience 10 and a 50-epoch cap. Setting A reached its best validation AUC of 0.998 at epoch 17 (27 epochs run). Setting B reached 0.741 at epoch 13 (23 epochs run).
 
-- Setting A: best validation AUC **0.998** at epoch 17 (stopped after 27 epochs)
-- Setting B: best validation AUC **0.741** at epoch 13 (stopped after 23 epochs)
+### TransTab Self-VPCL and random encoder control
 
-### TransTab VPCL (contrastive) + LogReg head
+![TransTab VPCL and random-initialized encoder comparison](images/arch_transtab_vpcl.png)
 
-![TransTab VPCL architecture](images/arch_transtab_vpcl.png)
-
-Two variants are evaluated:
-
-- **TransTab (Random + LogReg)** — the TransTab encoder with randomly initialised weights (never trained). CLS embeddings extracted and passed to a LogReg head fit on the training set. This is the control: does the architecture itself encode structure before any learning?
-- **TransTab (Self-VPCL + LogReg)** — the same encoder pre-trained for 5 epochs with Vertical Partition Contrastive Learning. The encoder sees two randomly-subsetted column views of each row and minimises NT-Xent loss to bring their CLS embeddings together. Labels are never used. After pre-training, the encoder is frozen and a LogReg head is fit on the training CLS embeddings.
-
-Both variants use `hidden_dim=128`, `num_layer=2`, `num_attention_head=8`.
-
----
+Both encoders use the same seeded initialization, width 128, two layers and eight heads. Self-VPCL trains for five epochs with Adam, learning rate `1e-4` and batch size 64, using three ordered overlapping column partitions (`num_partition=3`, `overlap_ratio=0.5`). The implementation uses a multi-view contrastive objective over temperature-scaled dot products of projected CLS representations. Other views of the same row are positives, and views from other rows supply negatives. The contrastive phase uses no diagnosis labels. After the encoder is frozen, a logistic head (`C=1.0`, `max_iter=300`) is trained on full-row CLS embeddings. The random-encoder control skips contrastive training and fits the same kind of logistic head. [TransTab paper](https://arxiv.org/abs/2205.09328) · [TransTab 0.0.5](https://pypi.org/project/transtab/0.0.5/)
 
 ## Results
 
-### Setting A — all modalities (179 features, includes diagnostic proxies)
+The holdout contains 38 PD and 38 Control participants, so accuracy equals balanced accuracy. The AUC intervals are 95% percentile intervals based on 2,000 bootstrap resamples of whole test pairs within recorded sex. They are conditional on this cohort, split and fitted models. The comparisons are exploratory and unadjusted for multiplicity. [Aggregate metrics, including balanced accuracy, confusion counts and runtimes](aggregate_results.csv)
 
-| Model | AUC | Accuracy | Bal. Acc | PD F1 | Sens | Spec |
-|---|---|---|---|---|---|---|
-| Most frequent (dummy) | 0.500 | 0.500 | 0.500 | 0.000 | 0.000 | 1.000 |
-| Missingness only (LogReg) | 0.469 | 0.487 | 0.487 | 0.506 | 0.526 | 0.447 |
-| Logistic Regression | **0.999** | 0.974 | 0.974 | 0.973 | 0.947 | 1.000 |
-| Random Forest | **1.000** | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
-| XGBoost | **1.000** | 0.987 | 0.987 | 0.987 | 1.000 | 0.974 |
-| LightGBM | **1.000** | 0.987 | 0.987 | 0.987 | 1.000 | 0.974 |
-| TabPFN v2 | **1.000** | 0.987 | 0.987 | 0.987 | 1.000 | 0.974 |
-| TransTab (Supervised) | 0.996 | 0.947 | 0.947 | 0.947 | — | — |
-| TransTab (Random + LogReg) | 0.989 | 0.947 | 0.947 | — | — | — |
-| TransTab (Self-VPCL + LogReg) | 0.988 | 0.947 | 0.947 | — | — | — |
+### Setting A · All seven selected feature groups
 
-Setting A AUC near 1.0 is expected: motor UPDRS scores are a direct clinical readout of PD, and DaTSCAN contributed to cohort eligibility criteria. These features are diagnostic proxies rather than independent signals.
+| Model | ROC-AUC | 95% AUC interval | Accuracy | PD F1 | Sensitivity | Specificity |
+|---|---:|---:|---:|---:|---:|---:|
+| Most frequent (dummy) | 0.500 | [0.500, 0.500] | 0.500 | 0.000 | 0.000 | 1.000 |
+| Missingness only (LogReg) | 0.469 | [0.351, 0.588] | 0.487 | 0.506 | 0.526 | 0.447 |
+| Logistic Regression | 0.999 | [0.996, 1.000] | 0.974 | 0.973 | 0.947 | 1.000 |
+| Random Forest | 1.000 | [1.000, 1.000] | 1.000 | 1.000 | 1.000 | 1.000 |
+| XGBoost | 1.000 | [1.000, 1.000] | 0.987 | 0.987 | 1.000 | 0.974 |
+| LightGBM | 1.000 | [1.000, 1.000] | 0.987 | 0.987 | 1.000 | 0.974 |
+| TabPFN v2 | 1.000 | [1.000, 1.000] | 0.987 | 0.987 | 1.000 | 0.974 |
+| TransTab (Supervised) | 0.996 | [0.987, 1.000] | 0.947 | 0.944 | 0.895 | 1.000 |
+| TransTab (Random + LogReg) | 0.989 | [0.972, 0.999] | 0.947 | 0.944 | 0.895 | 1.000 |
+| TransTab (Self-VPCL + LogReg) | 0.988 | [0.970, 0.999] | 0.947 | 0.944 | 0.895 | 1.000 |
 
-### Setting B — genetics + imaging only (123 features, no diagnostic proxies)
+### Setting B · Genetics, structural MRI and DTI
 
-| Model | AUC | Accuracy | Bal. Acc | PD F1 | Sens | Spec |
-|---|---|---|---|---|---|---|
-| Most frequent (dummy) | 0.500 | 0.500 | 0.500 | 0.000 | 0.000 | 1.000 |
-| Missingness only (LogReg) | 0.470 | 0.461 | 0.461 | — | — | — |
-| Logistic Regression | 0.540 | 0.526 | 0.526 | — | — | — |
-| Random Forest | 0.578 | 0.539 | 0.539 | — | — | — |
-| XGBoost | 0.574 | 0.579 | 0.579 | — | — | — |
-| LightGBM | **0.631** | 0.566 | 0.566 | — | — | — |
-| TabPFN v2 | 0.614 | 0.553 | 0.553 | — | — | — |
-| TransTab (Supervised) | **0.641** | 0.579 | 0.579 | — | — | — |
-| TransTab (Random + LogReg) | 0.597 | 0.566 | 0.566 | — | — | — |
-| TransTab (Self-VPCL + LogReg) | 0.590 | 0.566 | 0.566 | — | — | — |
+| Model | ROC-AUC | 95% AUC interval | Accuracy | PD F1 | Sensitivity | Specificity |
+|---|---:|---:|---:|---:|---:|---:|
+| Most frequent (dummy) | 0.500 | [0.500, 0.500] | 0.500 | 0.000 | 0.000 | 1.000 |
+| Missingness only (LogReg) | 0.470 | [0.359, 0.578] | 0.461 | 0.305 | 0.237 | 0.684 |
+| Logistic Regression | 0.540 | [0.406, 0.657] | 0.526 | 0.538 | 0.553 | 0.500 |
+| Random Forest | 0.578 | [0.443, 0.706] | 0.539 | 0.607 | 0.711 | 0.368 |
+| XGBoost | 0.574 | [0.451, 0.690] | 0.579 | 0.628 | 0.711 | 0.447 |
+| LightGBM | 0.631 | [0.514, 0.739] | 0.566 | 0.612 | 0.684 | 0.447 |
+| TabPFN v2 | 0.614 | [0.480, 0.731] | 0.553 | 0.575 | 0.605 | 0.500 |
+| TransTab (Supervised) | 0.641 | [0.514, 0.750] | 0.579 | 0.600 | 0.632 | 0.526 |
+| TransTab (Random + LogReg) | 0.597 | [0.458, 0.711] | 0.566 | 0.602 | 0.658 | 0.474 |
+| TransTab (Self-VPCL + LogReg) | 0.590 | [0.452, 0.704] | 0.566 | 0.612 | 0.684 | 0.447 |
 
-In Setting B all models are near chance. No single architecture provides consistent lift. The AUC range across trained models is 0.540–0.641, all within bootstrap uncertainty of random.
+![Holdout AUC with matched-pair bootstrap intervals](images/results_auc_comparison.png)
 
----
+![Holdout ROC curves by feature setting](images/roc_curves.png)
 
-## ROC curves
+### Paired AUC differences
 
-![ROC curves — both settings](images/roc_curves.png)
+The comparisons reuse the same bootstrap samples across models and settings. Deltas are taken from the saved notebook before rounding its displayed AUCs.
 
----
+| Comparison | AUC difference | 95% interval |
+|---|---:|---:|
+| TabPFN v2 minus Logistic Regression (B) | +0.073 | [-0.063, +0.207] |
+| Logistic regression minus missingness only (A) | +0.530 | [+0.412, +0.649] |
+| Logistic regression minus missingness only (B) | +0.071 | [-0.101, +0.233] |
+| Trained VPCL minus random encoder (A) | -0.001 | [-0.010, +0.007] |
+| Trained VPCL minus random encoder (B) | -0.007 | [-0.027, +0.012] |
+| A minus B — Logistic Regression | +0.459 | [+0.343, +0.592] |
+| A minus B — Random Forest | +0.422 | [+0.294, +0.557] |
+| A minus B — XGBoost | +0.426 | [+0.310, +0.549] |
+| A minus B — LightGBM | +0.369 | [+0.261, +0.486] |
+| A minus B — TabPFN v2 | +0.386 | [+0.269, +0.520] |
+| A minus B — TransTab (Supervised) | +0.355 | [+0.248, +0.481] |
+| A minus B — TransTab (Self-VPCL + LogReg) | +0.398 | [+0.288, +0.528] |
 
-## AUC comparison
+### Interpretation
 
-![AUC comparison bar chart](images/results_auc_comparison.png)
+- Setting A separates the sampled groups nearly perfectly with several models. It includes motor ratings and DaTSCAN measures that overlap with how the cohort was defined, and RNA features shortlisted from the same cohort. The A−B intervals show a difference after removing those three groups jointly. Their individual contributions cannot be isolated here.
+- Setting B shows modest discrimination. LightGBM (0.631, 95% interval 0.514–0.739) and supervised TransTab (0.641, 0.514–0.750) have nominal intervals above 0.50. The small, previously explored holdout and multiple comparisons limit claims about generalizability and architectural superiority. Ancestry, raw MRI volumes and sparse DTI coverage also affect interpretation.
+- The Setting B TabPFN–logistic regression and logistic regression–missingness-only differences are uncertain. The latter comparison concerns those two models. Both trained–random VPCL intervals include zero, so the run does not establish an improvement from five contrastive epochs or establish equivalence.
+- The balanced cohort represents a 50% PD case-control sample. Threshold-based metrics depend on that sampling design. This experiment supports exploratory cross-sectional conclusions within the extract.
 
----
+## Reproducing the run
 
-## Paired bootstrap comparisons (95% percentile intervals, 2000 resamples)
+1. Use a PPMI-permitted environment. The saved run used Kaggle, Python 3.13.16, a Tesla T4 GPU, and PyTorch `2.11.0+cu130`. Confirm that the environment and its data handling comply with the applicable PPMI terms before attaching any data. A private dataset setting alone does not establish authorization. [PPMI Data Use Agreement, Appendix A](https://www.ppmi-info.org/sites/default/files/docs/ppmi-data-use-agreement.pdf#page=3)
+2. In that environment, make the authorized integrated file available as `baseline_multimodal_master.csv`, or set `CSV_OVERRIDE` in the notebook. The notebook checks the 582 × 878 shape and class counts. The reference file checksum is in the provenance notes. [Integration provenance](../dataset/integration_provenance.md)
+3. Start a fresh Python session. On Kaggle the first cell resolves the packages with pip and reports actual versions. For a separately prepared environment, provision platform-appropriate PyTorch and the recorded versions, then set `INSTALL_PACKAGES=False`. The first run needs the BERT tokenizer and the official TabPFN v2 classifier checkpoint. Use approved download access or an existing cache, and set `TABPFN_CHECKPOINT` for a local checkpoint. The executed versions are listed in the requirements file and notebook output. [Recorded direct dependencies](../requirements.txt)
+4. Run the notebook in order. Preprocessing is fitted on training rows only. Supervised TransTab uses validation for early stopping. Training time includes train embeddings and the logistic head for the VPCL configurations. Inference time covers the test probability pass, including test embeddings when applicable.
 
-Resamples preserve matched pairs within sex. Intervals are exploratory and unadjusted for multiplicity.
-
-| Comparison | AUC difference | 95% lower | 95% upper |
-|---|---|---|---|
-| TabPFN v2 minus Logistic Regression (B) | +0.073 | −0.063 | +0.207 |
-| Logistic Regression minus missingness only (A) | +0.530 | +0.412 | +0.649 |
-| Logistic Regression minus missingness only (B) | +0.071 | −0.101 | +0.233 |
-| Trained VPCL minus random encoder (A) | −0.001 | −0.010 | +0.007 |
-| Trained VPCL minus random encoder (B) | −0.007 | −0.027 | +0.012 |
-| A minus B — Logistic Regression | +0.459 | +0.343 | +0.592 |
-| A minus B — Random Forest | +0.422 | +0.294 | +0.557 |
-| A minus B — XGBoost | +0.426 | +0.310 | +0.549 |
-| A minus B — LightGBM | +0.369 | +0.261 | +0.486 |
-| A minus B — TabPFN v2 | +0.386 | +0.269 | +0.520 |
-| A minus B — TransTab (Supervised) | +0.355 | +0.248 | +0.481 |
-| A minus B — TransTab (Self-VPCL + LogReg) | +0.398 | +0.288 | +0.528 |
-
-Key findings from bootstrap intervals:
-- **Setting A vs B gap is robust** — all A−B intervals are strictly positive, confirming the diagnostic proxies drive Setting A performance.
-- **VPCL adds no measurable signal** — trained VPCL vs random encoder intervals straddle zero in both settings; the architecture contributes as much before training as after 5 contrastive epochs.
-- **Setting B discrimination is not reliably above chance** — the LR(B) minus missingness interval crosses zero (−0.101 to +0.233), consistent with all models operating near the noise floor.
-
----
-
-## Interpretation
-
-Setting A serves as a sanity check and diagnostic-proxy benchmark, not a generalisation claim. Setting B is the scientifically meaningful result: with only genetics (PRS + allele dosages), MRI volumes, and DTI diffusion metrics, no model reliably separates PD from controls in this 76-participant holdout. The DTI coverage is 30% (51–55 complete rows out of 189 per class), which limits its contribution.
-
-The VPCL result specifically suggests that 5 epochs of unsupervised contrastive pre-training with random column partitions does not provide a meaningful initialisation advantage over untrained weights on this dataset and sample size.
-
----
-
-## Environment
-
-Kaggle kernel · Python 3.13.16 · GPU Tesla T4  
-Key packages: `torch 2.11.0+cu130` · `tabpfn 2.0.9` · `transtab 0.0.5` · `transformers 4.57.6` · `scikit-learn 1.6.1` · `xgboost 3.4.1` · `lightgbm 4.6.0`
+The saved `pip check` reported incompatibilities in unrelated Kaggle preinstalls, including `gradio`, `gradio-client`, and `diffusers` requiring newer `huggingface-hub`; it also reported issues for `bigframes`, `google-colab`, `dopamine-rl`, `moviepy`, and `ydf`. The experiment dependency checks passed with `huggingface-hub==0.36.2`, and all evaluations completed. The run also emitted a LightGBM feature-name warning and a PyTorch nested-tensor warning from TransTab. [Saved setup and execution output](balanced_pd_classification.ipynb)

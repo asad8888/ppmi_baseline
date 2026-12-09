@@ -1,1 +1,9 @@
 .DS_Store
+
+.ipynb_checkpoints/
+baseline_multimodal_master.csv
+private/
+*.ckpt
+*.pt
+*.pth
+*.safetensors

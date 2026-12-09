@@ -1,0 +1,879 @@
+position,column,group,source_block,role,pandas_dtype,description,present_rows,missing_rows,missing_fraction,entirely_missing
+1,PATNO,Participant / RNA sample metadata,RNA anchor and participant metadata,identifier,int64,PPMI participant identifier,582,0,0.000000,False
+2,rna_sample_id,Participant / RNA sample metadata,RNA anchor and participant metadata,identifier,object,RNA sample identifier,582,0,0.000000,False
+3,rna_visit,Participant / RNA sample metadata,RNA anchor and participant metadata,sample metadata,object,RNA sample visit code,582,0,0.000000,False
+4,rna_group,Participant / RNA sample metadata,RNA anchor and participant metadata,label,object,Source group label retained in the integrated extract,582,0,0.000000,False
+5,rna_sex,Participant / RNA sample metadata,RNA anchor and participant metadata,sample metadata,object,Recorded sex in the RNA source metadata,582,0,0.000000,False
+6,rna_rin,RNA QC and sequencing metrics,RNA anchor and participant metadata,RNA QC,float64,RNA integrity number,582,0,0.000000,False
+7,rna_qc_flag,RNA QC and sequencing metrics,RNA anchor and participant metadata,RNA QC,object,RNA quality-control status,582,0,0.000000,False
+8,rna_mapping_rate,RNA QC and sequencing metrics,RNA anchor and participant metadata,RNA QC,float64,RNA mapping rate,582,0,0.000000,False
+9,rna_library_size,RNA QC and sequencing metrics,RNA anchor and participant metadata,RNA QC,float64,Processed RNA library size,582,0,0.000000,False
+10,has_genetic_consensus,Availability flags,Integrated availability indicators,availability flag,bool,Availability indicator for genetic consensus,582,0,0.000000,False
+11,has_prs_scores,Availability flags,Integrated availability indicators,availability flag,bool,Availability indicator for prs scores,582,0,0.000000,False
+12,prs9001_Genetic_PRS_InfPop,PRS record metadata,PPMI Project 9001,genetics,object,Project 9001 inferred population category,571,11,0.018900,False
+13,prs9001_Genetic_PRS_PRS88,PRS score models,PPMI Project 9001,polygenic score,float64,Project 9001 polygenic score PRS88,571,11,0.018900,False
+14,prs9001_Genetic_PRS_PRS83,PRS score models,PPMI Project 9001,polygenic score,float64,Project 9001 polygenic score PRS83,571,11,0.018900,False
+15,prs9001_Genetic_PRS_PRSp90,PRS score models,PPMI Project 9001,polygenic score,float64,Project 9001 polygenic score PRSp90,571,11,0.018900,False
+16,prs9001_Genetic_PRS_PRSp88,PRS score models,PPMI Project 9001,polygenic score,float64,Project 9001 polygenic score PRSp88,571,11,0.018900,False
+17,prs9001_Genetic_PRS_PRSp87,PRS score models,PPMI Project 9001,polygenic score,float64,Project 9001 polygenic score PRSp87,571,11,0.018900,False
+18,prs9001_Genetic_PRS_PRSp85,PRS score models,PPMI Project 9001,polygenic score,float64,Project 9001 polygenic score PRSp85,571,11,0.018900,False
+19,BMX RNA level (normalized),RNA expression,Integrated RNA expression shortlist,measurement,float64,Normalized RNA expression for BMX,582,0,0.000000,False
+20,PRRG4 RNA level (normalized),RNA expression,Integrated RNA expression shortlist,measurement,float64,Normalized RNA expression for PRRG4,582,0,0.000000,False
+21,TMCC3 RNA level (normalized),RNA expression,Integrated RNA expression shortlist,measurement,float64,Normalized RNA expression for TMCC3,582,0,0.000000,False
+22,NFE4 RNA level (normalized),RNA expression,Integrated RNA expression shortlist,measurement,float64,Normalized RNA expression for NFE4,582,0,0.000000,False
+23,AC007298.2 RNA level (normalized),RNA expression,Integrated RNA expression shortlist,measurement,float64,Normalized RNA expression for AC007298.2,582,0,0.000000,False
+24,LSMEM1 RNA level (normalized),RNA expression,Integrated RNA expression shortlist,measurement,float64,Normalized RNA expression for LSMEM1,582,0,0.000000,False
+25,RNU1-2 RNA level (normalized),RNA expression,Integrated RNA expression shortlist,measurement,float64,Normalized RNA expression for RNU1-2,582,0,0.000000,False
+26,CISD2 RNA level (normalized),RNA expression,Integrated RNA expression shortlist,measurement,float64,Normalized RNA expression for CISD2,582,0,0.000000,False
+27,LINC01806 RNA level (normalized),RNA expression,Integrated RNA expression shortlist,measurement,float64,Normalized RNA expression for LINC01806,582,0,0.000000,False
+28,USP12 RNA level (normalized),RNA expression,Integrated RNA expression shortlist,measurement,float64,Normalized RNA expression for USP12,582,0,0.000000,False
+29,RNF11 RNA level (normalized),RNA expression,Integrated RNA expression shortlist,measurement,float64,Normalized RNA expression for RNF11,582,0,0.000000,False
+30,RAP1GAP RNA level (normalized),RNA expression,Integrated RNA expression shortlist,measurement,float64,Normalized RNA expression for RAP1GAP,582,0,0.000000,False
+31,rna_batch,RNA QC and sequencing metrics,RNA anchor and participant metadata,RNA QC,int64,Sequencing batch code,582,0,0.000000,False
+32,rna_mrna_percent,RNA QC and sequencing metrics,RNA anchor and participant metadata,RNA QC,float64,Percent of reads assigned to mRNA,582,0,0.000000,False
+33,rna_total_reads,RNA QC and sequencing metrics,RNA anchor and participant metadata,RNA QC,int64,Total reads reported in RNA QC,582,0,0.000000,False
+34,rna_detected_features,RNA QC and sequencing metrics,RNA anchor and participant metadata,RNA QC,int64,Number of detected RNA features,582,0,0.000000,False
+35,rna_zero_fraction,RNA QC and sequencing metrics,RNA anchor and participant metadata,RNA QC,float64,Fraction of RNA features with zero counts,582,0,0.000000,False
+36,genetic_CLIA,Genetic consensus fields,PPMI genetics consensus record,source-coded metadata,object,Gene Screening Data,582,0,0.000000,False
+37,genetic_GWAS,Genetic consensus fields,PPMI genetics consensus record,source-coded metadata,object,GWAS data,582,0,0.000000,False
+38,genetic_WES,Genetic consensus fields,PPMI genetics consensus record,source-coded metadata,object,Whole exome sequencing data,582,0,0.000000,False
+39,genetic_WGS,Genetic consensus fields,PPMI genetics consensus record,source-coded metadata,object,Whole genome sequencing data,582,0,0.000000,False
+40,genetic_SVs,Genetic consensus fields,PPMI genetics consensus record,source-coded metadata,object,structural variants called from whole genome sequencing data,582,0,0.000000,False
+41,genetic_SANGER,Genetic consensus fields,PPMI genetics consensus record,source-coded metadata,object,Sanger sequencing data,582,0,0.000000,False
+42,genetic_IU_Fingerprint,Genetic consensus fields,PPMI genetics consensus record,source-coded metadata,object,Source-coded IU Fingerprint field,582,0,0.000000,False
+43,genetic_RNASEQ,Genetic consensus fields,PPMI genetics consensus record,source-coded metadata,object,RNA-sequencing data,582,0,0.000000,False
+44,genetic_RNASEQ_VIS,Genetic consensus fields,PPMI genetics consensus record,source-coded metadata,int64,Count of RNA-sequencing visits with data,582,0,0.000000,False
+45,genetic_APOE,Genetic consensus fields,PPMI genetics consensus record,source-coded metadata,object,APOE alleles,582,0,0.000000,False
+46,genetic_PATHVAR_COUNT,Genetic consensus fields,PPMI genetics consensus record,source-coded metadata,int64,Count of pathogenic variants detected across all reviewed genes,582,0,0.000000,False
+47,genetic_VAR_GENE,Genetic consensus fields,PPMI genetics consensus record,source-coded metadata,object,Gene(s) with pathogenic variants detected,582,0,0.000000,False
+48,genetic_LRRK2,Genetic consensus fields,PPMI genetics consensus record,source-coded metadata,object,Source-coded LRRK2 field,582,0,0.000000,False
+49,genetic_GBA,Genetic consensus fields,PPMI genetics consensus record,source-coded metadata,object,"Pathogenic variants detected in GB, annotated by amino acid change (coding) or nucleotide change (non-coding)",582,0,0.000000,False
+50,genetic_VPS35,Genetic consensus fields,PPMI genetics consensus record,source-coded metadata,int64,"Pathogenic variants detected in VPS35, annotated by amino acid change (coding) or nucleotide change (non-coding)",582,0,0.000000,False
+51,genetic_SNCA,Genetic consensus fields,PPMI genetics consensus record,source-coded metadata,int64,"Pathogenic variants detected in SNCA, annotated by amino acid change (coding) or nucleotide change (non-coding)",582,0,0.000000,False
+52,genetic_PRKN,Genetic consensus fields,PPMI genetics consensus record,source-coded metadata,object,"Pathogenic variants detected in PRKN, annotated by amino acid change (coding) or nucleotide change (non-coding)",579,3,0.005155,False
+53,genetic_PARK7,Genetic consensus fields,PPMI genetics consensus record,source-coded metadata,int64,"Pathogenic variants detected in PARK7, annotated by amino acid change (coding) or nucleotide change (non-coding)",582,0,0.000000,False
+54,genetic_PINK1,Genetic consensus fields,PPMI genetics consensus record,source-coded metadata,object,"Pathogenic variants detected in PINK1, annotated by amino acid change (coding) or nucleotide change (non-coding)",582,0,0.000000,False
+55,genetic_NOTES,Genetic consensus fields,PPMI genetics consensus record,source-coded metadata,object,"Recommendations for exclusion from analyses based on current data and notes on missing data, and other notes about consensus curation",9,573,0.984536,False
+56,has_genetic_variants,Availability flags,Integrated availability indicators,availability flag,bool,Availability indicator for genetic variants,582,0,0.000000,False
+57,variant_chr1:154925709:G:C_C_PMVK_rs114138760,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele C dosage (0/1/2) at chr1:154925709:G:C,568,14,0.024055,False
+58,variant_chr1:155235252:A:G_G_GBA_L444P_rs421016,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele G dosage (0/1/2) at chr1:155235252:A:G,565,17,0.029210,False
+59,variant_chr1:155235843:T:C_C_GBA_N370S_rs76763715,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele C dosage (0/1/2) at chr1:155235843:T:C,567,15,0.025773,False
+60,variant_chr1:155236246:G:A_A_GBA_T408M_rs75548401,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele A dosage (0/1/2) at chr1:155236246:G:A,567,15,0.025773,False
+61,variant_chr1:155236376:C:T_T_GBA_E365K_rs2230288,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele T dosage (0/1/2) at chr1:155236376:C:T,568,14,0.024055,False
+62,variant_chr1:155240629:C:T_T_GBA_IVS2+1_rs104886460,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele T dosage (0/1/2) at chr1:155240629:C:T,568,14,0.024055,False
+63,variant_chr1:155240660:G:GC_GC_GBA_84GG_rs387906315,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele GC dosage (0/1/2) at chr1:155240660:G:GC,568,14,0.024055,False
+64,variant_chr1:205754444:C:T_C_NUCKS1_rs823118,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele C dosage (0/1/2) at chr1:205754444:C:T,567,15,0.025773,False
+65,variant_chr1:226728377:T:C_C_ITPKB_rs4653767,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele C dosage (0/1/2) at chr1:226728377:T:C,568,14,0.024055,False
+66,variant_chr1:232528865:C:T_T_SIPA1L2_rs10797576,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele T dosage (0/1/2) at chr1:232528865:C:T,568,14,0.024055,False
+67,variant_chr2:101796654:T:C_C_IL1R2/MAP4K4_rs34043159,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele C dosage (0/1/2) at chr2:101796654:T:C,567,15,0.025773,False
+68,variant_chr2:134782397:C:T_C_ACMSD/TMEM163_rs6430538,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele C dosage (0/1/2) at chr2:134782397:C:T,567,15,0.025773,False
+69,variant_chr2:165277122:C:T_T_SCN3A/SCN2A_rs353116,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele T dosage (0/1/2) at chr2:165277122:C:T,568,14,0.024055,False
+70,variant_chr2:168272635:G:T_T_STK39_rs1955337,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele T dosage (0/1/2) at chr2:168272635:G:T,568,14,0.024055,False
+71,variant_chr3:18235996:T:G_G_SATB1_rs4073221,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele G dosage (0/1/2) at chr3:18235996:T:G,568,14,0.024055,False
+72,variant_chr3:48711556:G:T_G_NCKIPSD/CDC71/IP6K2_rs12497850,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele G dosage (0/1/2) at chr3:48711556:G:T,567,15,0.025773,False
+73,variant_chr3:52782824:G:A_A_ITIH1_rs143918452,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele A dosage (0/1/2) at chr3:52782824:G:A,567,15,0.025773,False
+74,variant_chr3:165773492:C:T_T_BuChE_rs1803274,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele T dosage (0/1/2) at chr3:165773492:C:T,568,14,0.024055,False
+75,variant_chr3:183044649:G:A_A_MCCC1_rs12637471,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele A dosage (0/1/2) at chr3:183044649:G:A,568,14,0.024055,False
+76,variant_chr4:950422:A:C_C_TMEM175_rs34884217,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele C dosage (0/1/2) at chr4:950422:A:C,568,14,0.024055,False
+77,variant_chr4:958159:T:C_C_TMEM175_rs34311866,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele C dosage (0/1/2) at chr4:958159:T:C,568,14,0.024055,False
+78,variant_chr4:15735478:C:A_C_BST1_rs11724635,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele C dosage (0/1/2) at chr4:15735478:C:A,568,14,0.024055,False
+79,variant_chr4:76277833:C:T_T_FAM47E/STBD1_rs6812193,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele T dosage (0/1/2) at chr4:76277833:C:T,567,15,0.025773,False
+80,variant_chr4:89704988:G:A_G_SNCA_rs356181,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele G dosage (0/1/2) at chr4:89704988:G:A,568,14,0.024055,False
+81,variant_chr4:89761420:A:G_G_SNCA_rs3910105,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele G dosage (0/1/2) at chr4:89761420:A:G,567,15,0.025773,False
+82,variant_chr4:89828149:C:T_T_SNCA_A53T_rs104893877,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele T dosage (0/1/2) at chr4:89828149:C:T,568,14,0.024055,False
+83,variant_chr4:89828170:G:A_A_SNCA_E46K_rs104893875,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele A dosage (0/1/2) at chr4:89828170:G:A,568,14,0.024055,False
+84,variant_chr4:89835580:G:C_C_SNCA_A30P_rs104893878,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele C dosage (0/1/2) at chr4:89835580:G:C,568,14,0.024055,False
+85,variant_chr4:109912954:A:G_G_EGF_rs4444903,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele G dosage (0/1/2) at chr4:109912954:A:G,567,15,0.025773,False
+86,variant_chr4:110004540:C:T_T_EGF_rs121434567,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele T dosage (0/1/2) at chr4:110004540:C:T,568,14,0.024055,False
+87,variant_chr4:113439216:T:C_C_ANK2/CAMK2D_rs78738012,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele C dosage (0/1/2) at chr4:113439216:T:C,567,15,0.025773,False
+88,variant_chr5:60978096:C:A_C_ELOVL7/NDUFAF2_rs2694528,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele C dosage (0/1/2) at chr5:60978096:C:A,568,14,0.024055,False
+89,variant_chr6:27713436:G:A_A_ZNF184_rs9468199,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele A dosage (0/1/2) at chr6:27713436:G:A,565,17,0.029210,False
+90,variant_chr6:32218019:C:T_T_NOTCH4_G1739S_rs8192591,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele T dosage (0/1/2) at chr6:32218019:C:T,567,15,0.025773,False
+91,variant_chr6:32698883:C:T_T_HLA_DBQ1_rs115462410,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele T dosage (0/1/2) at chr6:32698883:C:T,568,14,0.024055,False
+92,variant_chr7:23254127:A:G_G_GPNMP_rs199347,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele G dosage (0/1/2) at chr7:23254127:A:G,567,15,0.025773,False
+93,variant_chr8:11854934:A:C_C_CTSB_rs1293298,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele C dosage (0/1/2) at chr8:11854934:A:C,568,14,0.024055,False
+94,variant_chr8:16839582:G:A_A_MICU3/FGF20_rs591323,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele A dosage (0/1/2) at chr8:16839582:G:A,567,15,0.025773,False
+95,variant_chr8:22668467:T:C_T_BIN3_rs2280104,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele T dosage (0/1/2) at chr8:22668467:T:C,568,14,0.024055,False
+96,variant_chr9:17579692:T:G_T_SH3GL2_rs13294100,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele T dosage (0/1/2) at chr9:17579692:T:G,568,14,0.024055,False
+97,variant_chr10:15527599:C:A_C_FAM171A1/ITGA8_rs10906923,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele C dosage (0/1/2) at chr10:15527599:C:A,568,14,0.024055,False
+98,variant_chr10:119950976:C:T_T_MIR4682_rs118117788,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele T dosage (0/1/2) at chr10:119950976:C:T,568,14,0.024055,False
+99,variant_chr11:133895472:T:C_T_MIR4697_rs329648,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele T dosage (0/1/2) at chr11:133895472:T:C,568,14,0.024055,False
+100,variant_chr12:40220632:C:T_T_LRRK2_rs76904798,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele T dosage (0/1/2) at chr12:40220632:C:T,568,14,0.024055,False
+101,variant_chr12:40310434:C:G_G_LRRK2_R1441G_rs33939927,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele G dosage (0/1/2) at chr12:40310434:C:G,567,15,0.025773,False
+102,variant_chr12:40310434:C:T_T_LRRK2_R1441C_rs33939927,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele T dosage (0/1/2) at chr12:40310434:C:T,567,15,0.025773,False
+103,variant_chr12:40320043:G:C_C_LRRK2_R1628P/H_rs33949390,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele C dosage (0/1/2) at chr12:40320043:G:C,568,14,0.024055,False
+104,variant_chr12:40321114:A:G_G_LRRK2_Y1699C_rs35801418,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele G dosage (0/1/2) at chr12:40321114:A:G,568,14,0.024055,False
+105,variant_chr12:40340400:G:A_A_LRRK2_G2019S_rs34637584,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele A dosage (0/1/2) at chr12:40340400:G:A,568,14,0.024055,False
+106,variant_chr12:40363526:G:A_A_LRRK2_G2385R_rs34778348,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele A dosage (0/1/2) at chr12:40363526:G:A,568,14,0.024055,False
+107,variant_chr12:122819039:A:G_G_OGFOD2/CCDC62_rs11060180,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele G dosage (0/1/2) at chr12:122819039:A:G,568,14,0.024055,False
+108,variant_chr14:54882151:C:T_T_GCH1_rs11158026,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele T dosage (0/1/2) at chr14:54882151:C:T,568,14,0.024055,False
+109,variant_chr14:88006268:C:T_T_GALC/GPR65_rs8005172,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele T dosage (0/1/2) at chr14:88006268:C:T,568,14,0.024055,False
+110,variant_chr15:61701935:G:A_G_VPS13C_rs2414739,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele G dosage (0/1/2) at chr15:61701935:G:A,567,15,0.025773,False
+111,variant_chr16:19268142:T:G_T_COQ7/SYT17_rs11343,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele T dosage (0/1/2) at chr16:19268142:T:G,568,14,0.024055,False
+112,variant_chr16:31110472:G:A_A_ZNF646/KAT8/BCKDK_rs14235,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele A dosage (0/1/2) at chr16:31110472:G:A,568,14,0.024055,False
+113,variant_chr16:52565276:C:T_T_TOX3/CASC16_rs4784227,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele T dosage (0/1/2) at chr16:52565276:C:T,568,14,0.024055,False
+114,variant_chr17:17811787:G:A_A_SREBF1_rs11868035,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele A dosage (0/1/2) at chr17:17811787:G:A,568,14,0.024055,False
+115,variant_chr17:45917282:C:T_T_MAPT_rs17649553,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele T dosage (0/1/2) at chr17:45917282:C:T,567,15,0.025773,False
+116,variant_chr18:43093415:A:G_G_SYT4/RIT2_rs12456492,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele G dosage (0/1/2) at chr18:43093415:A:G,567,15,0.025773,False
+117,variant_chr20:3172857:G:A_A_DDRGK1_rs55785911,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele A dosage (0/1/2) at chr20:3172857:G:A,568,14,0.024055,False
+118,variant_chr22:19942586:T:C_C_COMT_rs737866,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele C dosage (0/1/2) at chr22:19942586:T:C,567,15,0.025773,False
+119,variant_chr22:19946502:A:G_A_COMT_rs174674,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele A dosage (0/1/2) at chr22:19946502:A:G,568,14,0.024055,False
+120,variant_chr22:19950115:T:G_T_COMT_rs5993883,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele T dosage (0/1/2) at chr22:19950115:T:G,568,14,0.024055,False
+121,variant_chr22:19957654:A:G_A_COMT_rs740603,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele A dosage (0/1/2) at chr22:19957654:A:G,568,14,0.024055,False
+122,variant_chr22:19961340:G:C_G_COMT_rs165656,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele G dosage (0/1/2) at chr22:19961340:G:C,568,14,0.024055,False
+123,variant_chr22:19962429:A:G_G_COMT_rs6269,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele G dosage (0/1/2) at chr22:19962429:A:G,568,14,0.024055,False
+124,variant_chr22:19962712:C:T_C_COMT_rs4633,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele C dosage (0/1/2) at chr22:19962712:C:T,568,14,0.024055,False
+125,variant_chr22:19962905:A:G_G_COMT_rs2239393,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele G dosage (0/1/2) at chr22:19962905:A:G,568,14,0.024055,False
+126,variant_chr22:19963684:C:G_G_COMT_rs4818,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele G dosage (0/1/2) at chr22:19963684:C:G,567,15,0.025773,False
+127,variant_chr22:19963748:G:A_A_COMT_rs4680,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele A dosage (0/1/2) at chr22:19963748:G:A,568,14,0.024055,False
+128,variant_chr22:19969258:G:A_G_COMT_rs165599,Genetic variant dosages,Integrated genetic variant panel,dosage,float64,Counted allele G dosage (0/1/2) at chr22:19969258:G:A,568,14,0.024055,False
+129,has_genotype_coverage,Availability flags,Integrated availability indicators,availability flag,bool,Availability indicator for genotype coverage,582,0,0.000000,False
+130,prs_input_rows,PRS input coverage fields,Integrated genotype coverage audit,count,float64,Genotype input row count,467,115,0.197595,False
+131,prs_input_distinct_loci,PRS input coverage fields,Integrated genotype coverage audit,count,float64,Distinct input loci count,467,115,0.197595,False
+132,prs_input_nonmissing_gt,PRS input coverage fields,Integrated genotype coverage audit,count,float64,Count of input genotypes with observed values,467,115,0.197595,False
+133,prs9001_EVENT_ID,PRS record metadata,PPMI Project 9001,genetics,object,Project 9001 source event code,571,11,0.018900,False
+134,prs9001_Genetic_PRS_PC1,PRS ancestry PCs,PPMI Project 9001,ancestry PC,float64,Genetic ancestry principal component 1,571,11,0.018900,False
+135,prs9001_Genetic_PRS_PC2,PRS ancestry PCs,PPMI Project 9001,ancestry PC,float64,Genetic ancestry principal component 2,571,11,0.018900,False
+136,prs9001_Genetic_PRS_PC3,PRS ancestry PCs,PPMI Project 9001,ancestry PC,float64,Genetic ancestry principal component 3,571,11,0.018900,False
+137,prs9001_Genetic_PRS_PC4,PRS ancestry PCs,PPMI Project 9001,ancestry PC,float64,Genetic ancestry principal component 4,571,11,0.018900,False
+138,prs9001_Genetic_PRS_PC5,PRS ancestry PCs,PPMI Project 9001,ancestry PC,float64,Genetic ancestry principal component 5,571,11,0.018900,False
+139,prs9001_Genetic_PRS_PC6,PRS ancestry PCs,PPMI Project 9001,ancestry PC,float64,Genetic ancestry principal component 6,571,11,0.018900,False
+140,prs9001_Genetic_PRS_PC7,PRS ancestry PCs,PPMI Project 9001,ancestry PC,float64,Genetic ancestry principal component 7,571,11,0.018900,False
+141,prs9001_Genetic_PRS_PC8,PRS ancestry PCs,PPMI Project 9001,ancestry PC,float64,Genetic ancestry principal component 8,571,11,0.018900,False
+142,prs9001_Genetic_PRS_PC9,PRS ancestry PCs,PPMI Project 9001,ancestry PC,float64,Genetic ancestry principal component 9,571,11,0.018900,False
+143,prs9001_Genetic_PRS_PC10,PRS ancestry PCs,PPMI Project 9001,ancestry PC,float64,Genetic ancestry principal component 10,571,11,0.018900,False
+144,prs9001_rs114138760_C,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele C dosage (0/1/2) at rs114138760,571,11,0.018900,False
+145,prs9001_rs35749011_A,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele A dosage (0/1/2) at rs35749011,571,11,0.018900,False
+146,prs9001_rs76763715_T,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele T dosage (0/1/2) at rs76763715,571,11,0.018900,False
+147,prs9001_rs6658353_C,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele C dosage (0/1/2) at rs6658353,571,11,0.018900,False
+148,prs9001_rs11577197_T,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele T dosage (0/1/2) at rs11577197,571,11,0.018900,False
+149,prs9001_rs823118_T,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele T dosage (0/1/2) at rs823118,571,11,0.018900,False
+150,prs9001_rs11557080_A,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele A dosage (0/1/2) at rs11557080,571,11,0.018900,False
+151,prs9001_rs4653767_T,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele T dosage (0/1/2) at rs4653767,571,11,0.018900,False
+152,prs9001_rs10797576_T,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele T dosage (0/1/2) at rs10797576,571,11,0.018900,False
+153,prs9001_rs76116224_A,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele A dosage (0/1/2) at rs76116224,571,11,0.018900,False
+154,prs9001_rs2042477_A,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele A dosage (0/1/2) at rs2042477,571,11,0.018900,False
+155,prs9001_rs11683001_A,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele A dosage (0/1/2) at rs11683001,571,11,0.018900,False
+156,prs9001_rs57891859_A,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele A dosage (0/1/2) at rs57891859,571,11,0.018900,False
+157,prs9001_rs1474055_T,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele T dosage (0/1/2) at rs1474055,571,11,0.018900,False
+158,prs9001_rs73038319_A,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele A dosage (0/1/2) at rs73038319,571,11,0.018900,False
+159,prs9001_rs6808178_T,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele T dosage (0/1/2) at rs6808178,571,11,0.018900,False
+160,prs9001_rs12497850_T,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele T dosage (0/1/2) at rs12497850,571,11,0.018900,False
+161,prs9001_rs55961674_T,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele T dosage (0/1/2) at rs55961674,571,11,0.018900,False
+162,prs9001_rs11707416_A,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele A dosage (0/1/2) at rs11707416,571,11,0.018900,False
+163,prs9001_rs1450522_A,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele A dosage (0/1/2) at rs1450522,571,11,0.018900,False
+164,prs9001_rs10513789_T,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele T dosage (0/1/2) at rs10513789,571,11,0.018900,False
+165,prs9001_rs873786_T,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele T dosage (0/1/2) at rs873786,571,11,0.018900,False
+166,prs9001_rs34311866_T,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele T dosage (0/1/2) at rs34311866,571,11,0.018900,False
+167,prs9001_rs4698412_A,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele A dosage (0/1/2) at rs4698412,571,11,0.018900,False
+168,prs9001_rs34025766_A,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele A dosage (0/1/2) at rs34025766,571,11,0.018900,False
+169,prs9001_rs6825004_C,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele C dosage (0/1/2) at rs6825004,571,11,0.018900,False
+170,prs9001_rs4101061_A,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele A dosage (0/1/2) at rs4101061,571,11,0.018900,False
+171,prs9001_rs6854006_T,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele T dosage (0/1/2) at rs6854006,571,11,0.018900,False
+172,prs9001_rs356182_A,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele A dosage (0/1/2) at rs356182,571,11,0.018900,False
+173,prs9001_rs5019538_A,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele A dosage (0/1/2) at rs5019538,571,11,0.018900,False
+174,prs9001_rs13117519_T,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele T dosage (0/1/2) at rs13117519,571,11,0.018900,False
+175,prs9001_rs62333164_A,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele A dosage (0/1/2) at rs62333164,571,11,0.018900,False
+176,prs9001_rs1867598_A,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele A dosage (0/1/2) at rs1867598,571,11,0.018900,False
+177,prs9001_rs26431_C,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele C dosage (0/1/2) at rs26431,571,11,0.018900,False
+178,prs9001_rs11950533_A,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele A dosage (0/1/2) at rs11950533,571,11,0.018900,False
+179,prs9001_rs4140646_A,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele A dosage (0/1/2) at rs4140646,571,11,0.018900,False
+180,prs9001_rs9261484_T,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele T dosage (0/1/2) at rs9261484,571,11,0.018900,False
+181,prs9001_rs112485576_A,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele A dosage (0/1/2) at rs112485576,571,11,0.018900,False
+182,prs9001_rs12528068_T,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele T dosage (0/1/2) at rs12528068,571,11,0.018900,False
+183,prs9001_rs997368_A,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele A dosage (0/1/2) at rs997368,571,11,0.018900,False
+184,prs9001_rs75859381_T,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele T dosage (0/1/2) at rs75859381,571,11,0.018900,False
+185,prs9001_rs199351_A,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele A dosage (0/1/2) at rs199351,571,11,0.018900,False
+186,prs9001_rs76949143_A,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele A dosage (0/1/2) at rs76949143,571,11,0.018900,False
+187,prs9001_rs1293298_A,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele A dosage (0/1/2) at rs1293298,571,11,0.018900,False
+188,prs9001_rs620513_T,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele T dosage (0/1/2) at rs620513,571,11,0.018900,False
+189,prs9001_rs2280104_T,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele T dosage (0/1/2) at rs2280104,571,11,0.018900,False
+190,prs9001_rs2086641_T,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele T dosage (0/1/2) at rs2086641,571,11,0.018900,False
+191,prs9001_rs13294100_T,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele T dosage (0/1/2) at rs13294100,571,11,0.018900,False
+192,prs9001_rs10756907_A,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele A dosage (0/1/2) at rs10756907,571,11,0.018900,False
+193,prs9001_rs6476434_T,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele T dosage (0/1/2) at rs6476434,571,11,0.018900,False
+194,prs9001_rs896435_T,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele T dosage (0/1/2) at rs896435,571,11,0.018900,False
+195,prs9001_rs10748818_A,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele A dosage (0/1/2) at rs10748818,571,11,0.018900,False
+196,prs9001_rs72840788_A,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele A dosage (0/1/2) at rs72840788,571,11,0.018900,False
+197,prs9001_rs117896735_A,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele A dosage (0/1/2) at rs117896735,571,11,0.018900,False
+198,prs9001_rs7938782_A,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele A dosage (0/1/2) at rs7938782,571,11,0.018900,False
+199,prs9001_rs12283611_A,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele A dosage (0/1/2) at rs12283611,571,11,0.018900,False
+200,prs9001_rs3802920_T,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele T dosage (0/1/2) at rs3802920,571,11,0.018900,False
+201,prs9001_rs76904798_T,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele T dosage (0/1/2) at rs76904798,571,11,0.018900,False
+202,prs9001_rs34637584_A,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele A dosage (0/1/2) at rs34637584,571,11,0.018900,False
+203,prs9001_rs7134559_T,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele T dosage (0/1/2) at rs7134559,571,11,0.018900,False
+204,prs9001_rs10847864_T,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele T dosage (0/1/2) at rs10847864,571,11,0.018900,False
+205,prs9001_rs11610045_A,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele A dosage (0/1/2) at rs11610045,571,11,0.018900,False
+206,prs9001_rs9568188_T,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele T dosage (0/1/2) at rs9568188,571,11,0.018900,False
+207,prs9001_rs4771268_T,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele T dosage (0/1/2) at rs4771268,571,11,0.018900,False
+208,prs9001_rs12147950_T,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele T dosage (0/1/2) at rs12147950,571,11,0.018900,False
+209,prs9001_rs11158026_T,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele T dosage (0/1/2) at rs11158026,571,11,0.018900,False
+210,prs9001_rs10134885_C,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele C dosage (0/1/2) at rs10134885,571,11,0.018900,False
+211,prs9001_rs979812_T,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele T dosage (0/1/2) at rs979812,571,11,0.018900,False
+212,prs9001_rs2251086_T,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele T dosage (0/1/2) at rs2251086,571,11,0.018900,False
+213,prs9001_rs6497339_A,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele A dosage (0/1/2) at rs6497339,571,11,0.018900,False
+214,prs9001_rs2904880_C,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele C dosage (0/1/2) at rs2904880,571,11,0.018900,False
+215,prs9001_rs11150601_A,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele A dosage (0/1/2) at rs11150601,571,11,0.018900,False
+216,prs9001_rs6500328_A,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele A dosage (0/1/2) at rs6500328,571,11,0.018900,False
+217,prs9001_rs3104783_A,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele A dosage (0/1/2) at rs3104783,571,11,0.018900,False
+218,prs9001_rs10221156_A,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele A dosage (0/1/2) at rs10221156,571,11,0.018900,False
+219,prs9001_rs12600861_A,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele A dosage (0/1/2) at rs12600861,571,11,0.018900,False
+220,prs9001_rs12951632_T,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele T dosage (0/1/2) at rs12951632,571,11,0.018900,False
+221,prs9001_rs2269906_A,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele A dosage (0/1/2) at rs2269906,571,11,0.018900,False
+222,prs9001_rs850738_A,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele A dosage (0/1/2) at rs850738,571,11,0.018900,False
+223,prs9001_rs62053943_T,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele T dosage (0/1/2) at rs62053943,571,11,0.018900,False
+224,prs9001_rs117615688_A,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele A dosage (0/1/2) at rs117615688,571,11,0.018900,False
+225,prs9001_rs11658976_A,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele A dosage (0/1/2) at rs11658976,571,11,0.018900,False
+226,prs9001_rs61169879_T,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele T dosage (0/1/2) at rs61169879,571,11,0.018900,False
+227,prs9001_rs666463_A,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele A dosage (0/1/2) at rs666463,571,11,0.018900,False
+228,prs9001_rs1941685_T,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele T dosage (0/1/2) at rs1941685,571,11,0.018900,False
+229,prs9001_rs12456492_A,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele A dosage (0/1/2) at rs12456492,571,11,0.018900,False
+230,prs9001_rs8087969_T,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele T dosage (0/1/2) at rs8087969,571,11,0.018900,False
+231,prs9001_rs55818311_T,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele T dosage (0/1/2) at rs55818311,571,11,0.018900,False
+232,prs9001_rs77351827_T,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele T dosage (0/1/2) at rs77351827,571,11,0.018900,False
+233,prs9001_rs2248244_A,PRS allele dosages,PPMI Project 9001,dosage,float64,Named allele A dosage (0/1/2) at rs2248244,571,11,0.018900,False
+234,updrs1_REC_ID,MDS-UPDRS Part I metadata,PPMI MDS-UPDRS Part I,clinical,float64,Source record identifier,581,1,0.001718,False
+235,updrs1_PAG_NAME,MDS-UPDRS Part I metadata,PPMI MDS-UPDRS Part I,clinical,object,Page Name,581,1,0.001718,False
+236,updrs1_INFODT,MDS-UPDRS Part I metadata,PPMI MDS-UPDRS Part I,clinical,object,Source-coded INFODT field,581,1,0.001718,False
+237,updrs1_NUPSOURC,MDS-UPDRS Part I metadata,PPMI MDS-UPDRS Part I,clinical,float64,Primary Source of Information,581,1,0.001718,False
+238,updrs1_NP1COG,MDS-UPDRS Part I items and total,PPMI MDS-UPDRS Part I,clinical,float64,COGNITIVE IMPAIRMENT,581,1,0.001718,False
+239,updrs1_NP1HALL,MDS-UPDRS Part I items and total,PPMI MDS-UPDRS Part I,clinical,float64,HALLUCINATIONS AND PSYCHOSIS,581,1,0.001718,False
+240,updrs1_NP1DPRS,MDS-UPDRS Part I items and total,PPMI MDS-UPDRS Part I,clinical,float64,DEPRESSED MOODS,581,1,0.001718,False
+241,updrs1_NP1ANXS,MDS-UPDRS Part I items and total,PPMI MDS-UPDRS Part I,clinical,float64,ANXIOUS MOOD,581,1,0.001718,False
+242,updrs1_NP1APAT,MDS-UPDRS Part I items and total,PPMI MDS-UPDRS Part I,clinical,float64,APATHY,581,1,0.001718,False
+243,updrs1_NP1DDS,MDS-UPDRS Part I items and total,PPMI MDS-UPDRS Part I,clinical,float64,FEATURES-DOPAMINE DYSREGULATION SYNDROME,581,1,0.001718,False
+244,updrs1_NP1RTOT,MDS-UPDRS Part I items and total,PPMI MDS-UPDRS Part I,clinical,float64,MDS-UPDRS Part I (Rater Completed) Total Score,581,1,0.001718,False
+245,updrs1_ORIG_ENTRY,MDS-UPDRS Part I metadata,PPMI MDS-UPDRS Part I,clinical,object,Date of original data entry,581,1,0.001718,False
+246,updrs1_LAST_UPDATE,MDS-UPDRS Part I metadata,PPMI MDS-UPDRS Part I,clinical,object,Date of most recent update to record,581,1,0.001718,False
+247,has_updrs1,Availability flags,Integrated availability indicators,availability flag,int64,Availability indicator for updrs1,582,0,0.000000,False
+248,updrs4_REC_ID,MDS-UPDRS Part IV block,PPMI MDS-UPDRS Part IV,clinical,float64,Source record identifier,0,582,1.000000,True
+249,updrs4_PAG_NAME,MDS-UPDRS Part IV block,PPMI MDS-UPDRS Part IV,clinical,float64,Page Name,0,582,1.000000,True
+250,updrs4_INFODT,MDS-UPDRS Part IV block,PPMI MDS-UPDRS Part IV,clinical,float64,Source-coded INFODT field,0,582,1.000000,True
+251,updrs4_NP4WDYSK,MDS-UPDRS Part IV block,PPMI MDS-UPDRS Part IV,clinical,float64,4.1 TIME SPENT WITH DYSKINESIAS,0,582,1.000000,True
+252,updrs4_NP4WDYSKDEN,MDS-UPDRS Part IV block,PPMI MDS-UPDRS Part IV,clinical,float64,4.1 Total Hours with Dyskinesia,0,582,1.000000,True
+253,updrs4_NP4WDYSKNUM,MDS-UPDRS Part IV block,PPMI MDS-UPDRS Part IV,clinical,float64,4.1 Total Hours Awake,0,582,1.000000,True
+254,updrs4_NP4WDYSKPCT,MDS-UPDRS Part IV block,PPMI MDS-UPDRS Part IV,clinical,float64,4.1 % Dyskinesia,0,582,1.000000,True
+255,updrs4_NP4DYSKI,MDS-UPDRS Part IV block,PPMI MDS-UPDRS Part IV,clinical,float64,4.2 FUNCTIONAL IMPACT OF DYSKINESIAS,0,582,1.000000,True
+256,updrs4_NP4OFF,MDS-UPDRS Part IV block,PPMI MDS-UPDRS Part IV,clinical,float64,4.3 TIME SPENT IN THE OFF STATE,0,582,1.000000,True
+257,updrs4_NP4OFFDEN,MDS-UPDRS Part IV block,PPMI MDS-UPDRS Part IV,clinical,float64,4.3 Total Hours OFF,0,582,1.000000,True
+258,updrs4_NP4OFFNUM,MDS-UPDRS Part IV block,PPMI MDS-UPDRS Part IV,clinical,float64,4.3 Total Hours Awake,0,582,1.000000,True
+259,updrs4_NP4OFFPCT,MDS-UPDRS Part IV block,PPMI MDS-UPDRS Part IV,clinical,float64,4.3 % OFF,0,582,1.000000,True
+260,updrs4_NP4FLCTI,MDS-UPDRS Part IV block,PPMI MDS-UPDRS Part IV,clinical,float64,4.4 FUNCTIONAL IMPACT OF FLUCTUATIONS,0,582,1.000000,True
+261,updrs4_NP4FLCTX,MDS-UPDRS Part IV block,PPMI MDS-UPDRS Part IV,clinical,float64,4.5 COMPLEXITY OF MOTOR FLUCTUATIONS,0,582,1.000000,True
+262,updrs4_NP4DYSTN,MDS-UPDRS Part IV block,PPMI MDS-UPDRS Part IV,clinical,float64,4.6 PAINFUL OFF-STATE DYSTONIA,0,582,1.000000,True
+263,updrs4_NP4DYSTNDEN,MDS-UPDRS Part IV block,PPMI MDS-UPDRS Part IV,clinical,float64,4.6 Total Hours OFF with Dystonia,0,582,1.000000,True
+264,updrs4_NP4DYSTNNUM,MDS-UPDRS Part IV block,PPMI MDS-UPDRS Part IV,clinical,float64,4.6 Total Hours OFF,0,582,1.000000,True
+265,updrs4_NP4DYSTNPCT,MDS-UPDRS Part IV block,PPMI MDS-UPDRS Part IV,clinical,float64,4.6 % OFF Dystonia,0,582,1.000000,True
+266,updrs4_NP4TOT,MDS-UPDRS Part IV block,PPMI MDS-UPDRS Part IV,clinical,float64,MDS-UPDRS Part IV Total Score,0,582,1.000000,True
+267,updrs4_ORIG_ENTRY,MDS-UPDRS Part IV block,PPMI MDS-UPDRS Part IV,clinical,float64,Date of original data entry,0,582,1.000000,True
+268,updrs4_LAST_UPDATE,MDS-UPDRS Part IV block,PPMI MDS-UPDRS Part IV,clinical,float64,Date of most recent update to record,0,582,1.000000,True
+269,has_updrs4,Availability flags,Integrated availability indicators,availability flag,int64,Availability indicator for updrs4,582,0,0.000000,False
+270,se_adl_REC_ID,Modified Schwab and England ADL,PPMI Modified Schwab and England ADL,clinical,float64,Source record identifier,394,188,0.323024,False
+271,se_adl_PAG_NAME,Modified Schwab and England ADL,PPMI Modified Schwab and England ADL,clinical,object,Page Name,394,188,0.323024,False
+272,se_adl_INFODT,Modified Schwab and England ADL,PPMI Modified Schwab and England ADL,clinical,object,Source-coded INFODT field,394,188,0.323024,False
+273,se_adl_MSEADLG,Modified Schwab and England ADL,PPMI Modified Schwab and England ADL,clinical,float64,Modified Schwab and England - Overall,394,188,0.323024,False
+274,se_adl_ORIG_ENTRY,Modified Schwab and England ADL,PPMI Modified Schwab and England ADL,clinical,object,Date of original data entry,394,188,0.323024,False
+275,se_adl_LAST_UPDATE,Modified Schwab and England ADL,PPMI Modified Schwab and England ADL,clinical,object,Date of most recent update to record,394,188,0.323024,False
+276,has_se_adl,Availability flags,Integrated availability indicators,availability flag,int64,Availability indicator for se adl,582,0,0.000000,False
+277,mriqc_cjv,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: cjv,491,91,0.156357,False
+278,mriqc_cnr,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: cnr,491,91,0.156357,False
+279,mriqc_efc,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: efc,491,91,0.156357,False
+280,mriqc_fber,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: fber,491,91,0.156357,False
+281,mriqc_rpve_csf,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: rpve csf,491,91,0.156357,False
+282,mriqc_rpve_gm,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: rpve gm,491,91,0.156357,False
+283,mriqc_rpve_wm,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: rpve wm,491,91,0.156357,False
+284,mriqc_fwhm_avg,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: fwhm avg,491,91,0.156357,False
+285,mriqc_fwhm_x,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: fwhm x,491,91,0.156357,False
+286,mriqc_fwhm_y,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: fwhm y,491,91,0.156357,False
+287,mriqc_fwhm_z,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: fwhm z,491,91,0.156357,False
+288,mriqc_summary_bg_k,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: summary bg k,491,91,0.156357,False
+289,mriqc_summary_bg_mad,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: summary bg mad,491,91,0.156357,False
+290,mriqc_summary_bg_mean,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: summary bg mean,491,91,0.156357,False
+291,mriqc_summary_bg_median,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: summary bg median,491,91,0.156357,False
+292,mriqc_summary_bg_n,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: summary bg n,491,91,0.156357,False
+293,mriqc_summary_bg_p05,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: summary bg p05,491,91,0.156357,False
+294,mriqc_summary_bg_p95,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: summary bg p95,491,91,0.156357,False
+295,mriqc_summary_bg_stdv,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: summary bg stdv,491,91,0.156357,False
+296,mriqc_summary_csf_k,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: summary csf k,491,91,0.156357,False
+297,mriqc_summary_csf_mad,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: summary csf mad,491,91,0.156357,False
+298,mriqc_summary_csf_mean,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: summary csf mean,491,91,0.156357,False
+299,mriqc_summary_csf_median,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: summary csf median,491,91,0.156357,False
+300,mriqc_summary_csf_n,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: summary csf n,491,91,0.156357,False
+301,mriqc_summary_csf_p05,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: summary csf p05,491,91,0.156357,False
+302,mriqc_summary_csf_p95,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: summary csf p95,491,91,0.156357,False
+303,mriqc_summary_csf_stdv,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: summary csf stdv,491,91,0.156357,False
+304,mriqc_summary_gm_k,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: summary gm k,491,91,0.156357,False
+305,mriqc_summary_gm_mad,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: summary gm mad,491,91,0.156357,False
+306,mriqc_summary_gm_mean,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: summary gm mean,491,91,0.156357,False
+307,mriqc_summary_gm_median,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: summary gm median,491,91,0.156357,False
+308,mriqc_summary_gm_n,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: summary gm n,491,91,0.156357,False
+309,mriqc_summary_gm_p05,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: summary gm p05,491,91,0.156357,False
+310,mriqc_summary_gm_p95,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: summary gm p95,491,91,0.156357,False
+311,mriqc_summary_gm_stdv,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: summary gm stdv,491,91,0.156357,False
+312,mriqc_summary_wm_k,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: summary wm k,491,91,0.156357,False
+313,mriqc_summary_wm_mad,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: summary wm mad,491,91,0.156357,False
+314,mriqc_summary_wm_mean,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: summary wm mean,491,91,0.156357,False
+315,mriqc_summary_wm_median,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: summary wm median,491,91,0.156357,False
+316,mriqc_summary_wm_n,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: summary wm n,491,91,0.156357,False
+317,mriqc_summary_wm_p05,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: summary wm p05,491,91,0.156357,False
+318,mriqc_summary_wm_p95,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: summary wm p95,491,91,0.156357,False
+319,mriqc_summary_wm_stdv,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: summary wm stdv,491,91,0.156357,False
+320,mriqc_icvs_csf,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: icvs csf,491,91,0.156357,False
+321,mriqc_icvs_gm,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: icvs gm,491,91,0.156357,False
+322,mriqc_icvs_wm,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: icvs wm,491,91,0.156357,False
+323,mriqc_inu_med,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: inu med,491,91,0.156357,False
+324,mriqc_inu_range,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: inu range,491,91,0.156357,False
+325,mriqc_snr_csf,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: snr csf,491,91,0.156357,False
+326,mriqc_snr_gm,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: snr gm,491,91,0.156357,False
+327,mriqc_snr_total,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: snr total,491,91,0.156357,False
+328,mriqc_snr_wm,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: snr wm,491,91,0.156357,False
+329,mriqc_snrd_csf,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: snrd csf,491,91,0.156357,False
+330,mriqc_snrd_gm,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: snrd gm,491,91,0.156357,False
+331,mriqc_snrd_total,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: snrd total,491,91,0.156357,False
+332,mriqc_snrd_wm,MRIQC metrics,PPMI MRIQC,imaging QC,float64,MRIQC image quality metric: snrd wm,491,91,0.156357,False
+333,has_mriqc,Availability flags,Integrated availability indicators,availability flag,int64,Availability indicator for mriqc,582,0,0.000000,False
+334,fs7_sa_lh_bankssts,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Left hemisphere surface area (mm²): bankssts,490,92,0.158076,False
+335,fs7_sa_lh_caudalanteriorcingulate,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Left hemisphere surface area (mm²): caudalanteriorcingulate,490,92,0.158076,False
+336,fs7_sa_lh_caudalmiddlefrontal,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Left hemisphere surface area (mm²): caudalmiddlefrontal,490,92,0.158076,False
+337,fs7_sa_lh_cuneus,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Left hemisphere surface area (mm²): cuneus,490,92,0.158076,False
+338,fs7_sa_lh_entorhinal,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Left hemisphere surface area (mm²): entorhinal,490,92,0.158076,False
+339,fs7_sa_lh_fusiform,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Left hemisphere surface area (mm²): fusiform,490,92,0.158076,False
+340,fs7_sa_lh_inferiorparietal,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Left hemisphere surface area (mm²): inferiorparietal,490,92,0.158076,False
+341,fs7_sa_lh_inferiortemporal,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Left hemisphere surface area (mm²): inferiortemporal,490,92,0.158076,False
+342,fs7_sa_lh_isthmuscingulate,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Left hemisphere surface area (mm²): isthmuscingulate,490,92,0.158076,False
+343,fs7_sa_lh_lateraloccipital,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Left hemisphere surface area (mm²): lateraloccipital,490,92,0.158076,False
+344,fs7_sa_lh_lateralorbitofrontal,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Left hemisphere surface area (mm²): lateralorbitofrontal,490,92,0.158076,False
+345,fs7_sa_lh_lingual,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Left hemisphere surface area (mm²): lingual,490,92,0.158076,False
+346,fs7_sa_lh_medialorbitofrontal,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Left hemisphere surface area (mm²): medialorbitofrontal,490,92,0.158076,False
+347,fs7_sa_lh_middletemporal,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Left hemisphere surface area (mm²): middletemporal,490,92,0.158076,False
+348,fs7_sa_lh_parahippocampal,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Left hemisphere surface area (mm²): parahippocampal,490,92,0.158076,False
+349,fs7_sa_lh_paracentral,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Left hemisphere surface area (mm²): paracentral,490,92,0.158076,False
+350,fs7_sa_lh_parsopercularis,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Left hemisphere surface area (mm²): parsopercularis,490,92,0.158076,False
+351,fs7_sa_lh_parsorbitalis,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Left hemisphere surface area (mm²): parsorbitalis,490,92,0.158076,False
+352,fs7_sa_lh_parstriangularis,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Left hemisphere surface area (mm²): parstriangularis,490,92,0.158076,False
+353,fs7_sa_lh_pericalcarine,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Left hemisphere surface area (mm²): pericalcarine,490,92,0.158076,False
+354,fs7_sa_lh_postcentral,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Left hemisphere surface area (mm²): postcentral,490,92,0.158076,False
+355,fs7_sa_lh_posteriorcingulate,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Left hemisphere surface area (mm²): posteriorcingulate,490,92,0.158076,False
+356,fs7_sa_lh_precentral,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Left hemisphere surface area (mm²): precentral,490,92,0.158076,False
+357,fs7_sa_lh_precuneus,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Left hemisphere surface area (mm²): precuneus,490,92,0.158076,False
+358,fs7_sa_lh_rostralanteriorcingulate,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Left hemisphere surface area (mm²): rostralanteriorcingulate,490,92,0.158076,False
+359,fs7_sa_lh_rostralmiddlefrontal,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Left hemisphere surface area (mm²): rostralmiddlefrontal,490,92,0.158076,False
+360,fs7_sa_lh_superiorfrontal,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Left hemisphere surface area (mm²): superiorfrontal,490,92,0.158076,False
+361,fs7_sa_lh_superiorparietal,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Left hemisphere surface area (mm²): superiorparietal,490,92,0.158076,False
+362,fs7_sa_lh_superiortemporal,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Left hemisphere surface area (mm²): superiortemporal,490,92,0.158076,False
+363,fs7_sa_lh_supramarginal,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Left hemisphere surface area (mm²): supramarginal,490,92,0.158076,False
+364,fs7_sa_lh_frontalpole,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Left hemisphere surface area (mm²): frontalpole,490,92,0.158076,False
+365,fs7_sa_lh_temporalpole,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Left hemisphere surface area (mm²): temporalpole,490,92,0.158076,False
+366,fs7_sa_lh_transversetemporal,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Left hemisphere surface area (mm²): transversetemporal,490,92,0.158076,False
+367,fs7_sa_lh_insula,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Left hemisphere surface area (mm²): insula,490,92,0.158076,False
+368,fs7_sa_lh_WhiteSurfArea,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Left hemisphere surface area (mm²): WhiteSurfArea,490,92,0.158076,False
+369,fs7_sa_rh_bankssts,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Right hemisphere surface area (mm²): bankssts,490,92,0.158076,False
+370,fs7_sa_rh_caudalanteriorcingulate,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Right hemisphere surface area (mm²): caudalanteriorcingulate,490,92,0.158076,False
+371,fs7_sa_rh_caudalmiddlefrontal,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Right hemisphere surface area (mm²): caudalmiddlefrontal,490,92,0.158076,False
+372,fs7_sa_rh_cuneus,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Right hemisphere surface area (mm²): cuneus,490,92,0.158076,False
+373,fs7_sa_rh_entorhinal,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Right hemisphere surface area (mm²): entorhinal,490,92,0.158076,False
+374,fs7_sa_rh_fusiform,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Right hemisphere surface area (mm²): fusiform,490,92,0.158076,False
+375,fs7_sa_rh_inferiorparietal,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Right hemisphere surface area (mm²): inferiorparietal,490,92,0.158076,False
+376,fs7_sa_rh_inferiortemporal,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Right hemisphere surface area (mm²): inferiortemporal,490,92,0.158076,False
+377,fs7_sa_rh_isthmuscingulate,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Right hemisphere surface area (mm²): isthmuscingulate,490,92,0.158076,False
+378,fs7_sa_rh_lateraloccipital,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Right hemisphere surface area (mm²): lateraloccipital,490,92,0.158076,False
+379,fs7_sa_rh_lateralorbitofrontal,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Right hemisphere surface area (mm²): lateralorbitofrontal,490,92,0.158076,False
+380,fs7_sa_rh_lingual,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Right hemisphere surface area (mm²): lingual,490,92,0.158076,False
+381,fs7_sa_rh_medialorbitofrontal,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Right hemisphere surface area (mm²): medialorbitofrontal,490,92,0.158076,False
+382,fs7_sa_rh_middletemporal,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Right hemisphere surface area (mm²): middletemporal,490,92,0.158076,False
+383,fs7_sa_rh_parahippocampal,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Right hemisphere surface area (mm²): parahippocampal,490,92,0.158076,False
+384,fs7_sa_rh_paracentral,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Right hemisphere surface area (mm²): paracentral,490,92,0.158076,False
+385,fs7_sa_rh_parsopercularis,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Right hemisphere surface area (mm²): parsopercularis,490,92,0.158076,False
+386,fs7_sa_rh_parsorbitalis,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Right hemisphere surface area (mm²): parsorbitalis,490,92,0.158076,False
+387,fs7_sa_rh_parstriangularis,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Right hemisphere surface area (mm²): parstriangularis,490,92,0.158076,False
+388,fs7_sa_rh_pericalcarine,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Right hemisphere surface area (mm²): pericalcarine,490,92,0.158076,False
+389,fs7_sa_rh_postcentral,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Right hemisphere surface area (mm²): postcentral,490,92,0.158076,False
+390,fs7_sa_rh_posteriorcingulate,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Right hemisphere surface area (mm²): posteriorcingulate,490,92,0.158076,False
+391,fs7_sa_rh_precentral,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Right hemisphere surface area (mm²): precentral,490,92,0.158076,False
+392,fs7_sa_rh_precuneus,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Right hemisphere surface area (mm²): precuneus,490,92,0.158076,False
+393,fs7_sa_rh_rostralanteriorcingulate,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Right hemisphere surface area (mm²): rostralanteriorcingulate,490,92,0.158076,False
+394,fs7_sa_rh_rostralmiddlefrontal,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Right hemisphere surface area (mm²): rostralmiddlefrontal,490,92,0.158076,False
+395,fs7_sa_rh_superiorfrontal,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Right hemisphere surface area (mm²): superiorfrontal,490,92,0.158076,False
+396,fs7_sa_rh_superiorparietal,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Right hemisphere surface area (mm²): superiorparietal,490,92,0.158076,False
+397,fs7_sa_rh_superiortemporal,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Right hemisphere surface area (mm²): superiortemporal,490,92,0.158076,False
+398,fs7_sa_rh_supramarginal,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Right hemisphere surface area (mm²): supramarginal,490,92,0.158076,False
+399,fs7_sa_rh_frontalpole,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Right hemisphere surface area (mm²): frontalpole,490,92,0.158076,False
+400,fs7_sa_rh_temporalpole,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Right hemisphere surface area (mm²): temporalpole,490,92,0.158076,False
+401,fs7_sa_rh_transversetemporal,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Right hemisphere surface area (mm²): transversetemporal,490,92,0.158076,False
+402,fs7_sa_rh_insula,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Right hemisphere surface area (mm²): insula,490,92,0.158076,False
+403,fs7_sa_rh_WhiteSurfArea,FreeSurfer cortical surface area,PPMI FreeSurfer 7 APARC surface area,imaging,float64,Right hemisphere surface area (mm²): WhiteSurfArea,490,92,0.158076,False
+404,has_fs7_sa,Availability flags,Integrated availability indicators,availability flag,int64,Availability indicator for fs7 sa,582,0,0.000000,False
+405,fs7_cth_lh_bankssts,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Left hemisphere cortical thickness (mm): bankssts,490,92,0.158076,False
+406,fs7_cth_lh_caudalanteriorcingulate,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Left hemisphere cortical thickness (mm): caudalanteriorcingulate,490,92,0.158076,False
+407,fs7_cth_lh_caudalmiddlefrontal,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Left hemisphere cortical thickness (mm): caudalmiddlefrontal,490,92,0.158076,False
+408,fs7_cth_lh_cuneus,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Left hemisphere cortical thickness (mm): cuneus,490,92,0.158076,False
+409,fs7_cth_lh_entorhinal,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Left hemisphere cortical thickness (mm): entorhinal,490,92,0.158076,False
+410,fs7_cth_lh_fusiform,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Left hemisphere cortical thickness (mm): fusiform,490,92,0.158076,False
+411,fs7_cth_lh_inferiorparietal,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Left hemisphere cortical thickness (mm): inferiorparietal,490,92,0.158076,False
+412,fs7_cth_lh_inferiortemporal,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Left hemisphere cortical thickness (mm): inferiortemporal,490,92,0.158076,False
+413,fs7_cth_lh_isthmuscingulate,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Left hemisphere cortical thickness (mm): isthmuscingulate,490,92,0.158076,False
+414,fs7_cth_lh_lateraloccipital,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Left hemisphere cortical thickness (mm): lateraloccipital,490,92,0.158076,False
+415,fs7_cth_lh_lateralorbitofrontal,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Left hemisphere cortical thickness (mm): lateralorbitofrontal,490,92,0.158076,False
+416,fs7_cth_lh_lingual,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Left hemisphere cortical thickness (mm): lingual,490,92,0.158076,False
+417,fs7_cth_lh_medialorbitofrontal,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Left hemisphere cortical thickness (mm): medialorbitofrontal,490,92,0.158076,False
+418,fs7_cth_lh_middletemporal,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Left hemisphere cortical thickness (mm): middletemporal,490,92,0.158076,False
+419,fs7_cth_lh_parahippocampal,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Left hemisphere cortical thickness (mm): parahippocampal,490,92,0.158076,False
+420,fs7_cth_lh_paracentral,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Left hemisphere cortical thickness (mm): paracentral,490,92,0.158076,False
+421,fs7_cth_lh_parsopercularis,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Left hemisphere cortical thickness (mm): parsopercularis,490,92,0.158076,False
+422,fs7_cth_lh_parsorbitalis,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Left hemisphere cortical thickness (mm): parsorbitalis,490,92,0.158076,False
+423,fs7_cth_lh_parstriangularis,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Left hemisphere cortical thickness (mm): parstriangularis,490,92,0.158076,False
+424,fs7_cth_lh_pericalcarine,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Left hemisphere cortical thickness (mm): pericalcarine,490,92,0.158076,False
+425,fs7_cth_lh_postcentral,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Left hemisphere cortical thickness (mm): postcentral,490,92,0.158076,False
+426,fs7_cth_lh_posteriorcingulate,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Left hemisphere cortical thickness (mm): posteriorcingulate,490,92,0.158076,False
+427,fs7_cth_lh_precentral,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Left hemisphere cortical thickness (mm): precentral,490,92,0.158076,False
+428,fs7_cth_lh_precuneus,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Left hemisphere cortical thickness (mm): precuneus,490,92,0.158076,False
+429,fs7_cth_lh_rostralanteriorcingulate,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Left hemisphere cortical thickness (mm): rostralanteriorcingulate,490,92,0.158076,False
+430,fs7_cth_lh_rostralmiddlefrontal,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Left hemisphere cortical thickness (mm): rostralmiddlefrontal,490,92,0.158076,False
+431,fs7_cth_lh_superiorfrontal,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Left hemisphere cortical thickness (mm): superiorfrontal,490,92,0.158076,False
+432,fs7_cth_lh_superiorparietal,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Left hemisphere cortical thickness (mm): superiorparietal,490,92,0.158076,False
+433,fs7_cth_lh_superiortemporal,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Left hemisphere cortical thickness (mm): superiortemporal,490,92,0.158076,False
+434,fs7_cth_lh_supramarginal,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Left hemisphere cortical thickness (mm): supramarginal,490,92,0.158076,False
+435,fs7_cth_lh_frontalpole,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Left hemisphere cortical thickness (mm): frontalpole,490,92,0.158076,False
+436,fs7_cth_lh_temporalpole,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Left hemisphere cortical thickness (mm): temporalpole,490,92,0.158076,False
+437,fs7_cth_lh_transversetemporal,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Left hemisphere cortical thickness (mm): transversetemporal,490,92,0.158076,False
+438,fs7_cth_lh_insula,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Left hemisphere cortical thickness (mm): insula,490,92,0.158076,False
+439,fs7_cth_lh_MeanThickness,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Left hemisphere cortical thickness (mm): MeanThickness,490,92,0.158076,False
+440,fs7_cth_rh_bankssts,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Right hemisphere cortical thickness (mm): bankssts,490,92,0.158076,False
+441,fs7_cth_rh_caudalanteriorcingulate,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Right hemisphere cortical thickness (mm): caudalanteriorcingulate,490,92,0.158076,False
+442,fs7_cth_rh_caudalmiddlefrontal,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Right hemisphere cortical thickness (mm): caudalmiddlefrontal,490,92,0.158076,False
+443,fs7_cth_rh_cuneus,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Right hemisphere cortical thickness (mm): cuneus,490,92,0.158076,False
+444,fs7_cth_rh_entorhinal,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Right hemisphere cortical thickness (mm): entorhinal,490,92,0.158076,False
+445,fs7_cth_rh_fusiform,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Right hemisphere cortical thickness (mm): fusiform,490,92,0.158076,False
+446,fs7_cth_rh_inferiorparietal,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Right hemisphere cortical thickness (mm): inferiorparietal,490,92,0.158076,False
+447,fs7_cth_rh_inferiortemporal,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Right hemisphere cortical thickness (mm): inferiortemporal,490,92,0.158076,False
+448,fs7_cth_rh_isthmuscingulate,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Right hemisphere cortical thickness (mm): isthmuscingulate,490,92,0.158076,False
+449,fs7_cth_rh_lateraloccipital,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Right hemisphere cortical thickness (mm): lateraloccipital,490,92,0.158076,False
+450,fs7_cth_rh_lateralorbitofrontal,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Right hemisphere cortical thickness (mm): lateralorbitofrontal,490,92,0.158076,False
+451,fs7_cth_rh_lingual,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Right hemisphere cortical thickness (mm): lingual,490,92,0.158076,False
+452,fs7_cth_rh_medialorbitofrontal,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Right hemisphere cortical thickness (mm): medialorbitofrontal,490,92,0.158076,False
+453,fs7_cth_rh_middletemporal,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Right hemisphere cortical thickness (mm): middletemporal,490,92,0.158076,False
+454,fs7_cth_rh_parahippocampal,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Right hemisphere cortical thickness (mm): parahippocampal,490,92,0.158076,False
+455,fs7_cth_rh_paracentral,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Right hemisphere cortical thickness (mm): paracentral,490,92,0.158076,False
+456,fs7_cth_rh_parsopercularis,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Right hemisphere cortical thickness (mm): parsopercularis,490,92,0.158076,False
+457,fs7_cth_rh_parsorbitalis,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Right hemisphere cortical thickness (mm): parsorbitalis,490,92,0.158076,False
+458,fs7_cth_rh_parstriangularis,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Right hemisphere cortical thickness (mm): parstriangularis,490,92,0.158076,False
+459,fs7_cth_rh_pericalcarine,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Right hemisphere cortical thickness (mm): pericalcarine,490,92,0.158076,False
+460,fs7_cth_rh_postcentral,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Right hemisphere cortical thickness (mm): postcentral,490,92,0.158076,False
+461,fs7_cth_rh_posteriorcingulate,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Right hemisphere cortical thickness (mm): posteriorcingulate,490,92,0.158076,False
+462,fs7_cth_rh_precentral,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Right hemisphere cortical thickness (mm): precentral,490,92,0.158076,False
+463,fs7_cth_rh_precuneus,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Right hemisphere cortical thickness (mm): precuneus,490,92,0.158076,False
+464,fs7_cth_rh_rostralanteriorcingulate,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Right hemisphere cortical thickness (mm): rostralanteriorcingulate,490,92,0.158076,False
+465,fs7_cth_rh_rostralmiddlefrontal,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Right hemisphere cortical thickness (mm): rostralmiddlefrontal,490,92,0.158076,False
+466,fs7_cth_rh_superiorfrontal,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Right hemisphere cortical thickness (mm): superiorfrontal,490,92,0.158076,False
+467,fs7_cth_rh_superiorparietal,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Right hemisphere cortical thickness (mm): superiorparietal,490,92,0.158076,False
+468,fs7_cth_rh_superiortemporal,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Right hemisphere cortical thickness (mm): superiortemporal,490,92,0.158076,False
+469,fs7_cth_rh_supramarginal,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Right hemisphere cortical thickness (mm): supramarginal,490,92,0.158076,False
+470,fs7_cth_rh_frontalpole,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Right hemisphere cortical thickness (mm): frontalpole,490,92,0.158076,False
+471,fs7_cth_rh_temporalpole,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Right hemisphere cortical thickness (mm): temporalpole,490,92,0.158076,False
+472,fs7_cth_rh_transversetemporal,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Right hemisphere cortical thickness (mm): transversetemporal,490,92,0.158076,False
+473,fs7_cth_rh_insula,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Right hemisphere cortical thickness (mm): insula,490,92,0.158076,False
+474,fs7_cth_rh_MeanThickness,FreeSurfer cortical thickness,PPMI FreeSurfer 7 APARC cortical thickness,imaging,float64,Right hemisphere cortical thickness (mm): MeanThickness,490,92,0.158076,False
+475,has_fs7_cth,Availability flags,Integrated availability indicators,availability flag,int64,Availability indicator for fs7 cth,582,0,0.000000,False
+476,fs7_vol_Left_WM_hypointensities,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,Left WM hypointensities volume (mm³),490,92,0.158076,False
+477,fs7_vol_Brain_Stem,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,Brain Stem volume (mm³),490,92,0.158076,False
+478,fs7_vol_Left_non_WM_hypointensities,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,Left non WM hypointensities volume (mm³),490,92,0.158076,False
+479,fs7_vol_Optic_Chiasm,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,Optic Chiasm volume (mm³),490,92,0.158076,False
+480,fs7_vol_Right_WM_hypointensities,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,Right WM hypointensities volume (mm³),490,92,0.158076,False
+481,fs7_vol_BrainSegVol,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,BrainSegVol volume (mm³),490,92,0.158076,False
+482,fs7_vol_Right_Lateral_Ventricle,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,Right Lateral Ventricle volume (mm³),490,92,0.158076,False
+483,fs7_vol_CC_Central,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,CC Central volume (mm³),490,92,0.158076,False
+484,fs7_vol_5th_Ventricle,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,5th Ventricle volume (mm³),490,92,0.158076,False
+485,fs7_vol_Right_choroid_plexus,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,Right choroid plexus volume (mm³),490,92,0.158076,False
+486,fs7_vol_Right_Cerebellum_White_Matter,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,Right Cerebellum White Matter volume (mm³),490,92,0.158076,False
+487,fs7_vol_Left_vessel,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,Left vessel volume (mm³),490,92,0.158076,False
+488,fs7_vol_Left_Cerebellum_Cortex,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,Left Cerebellum Cortex volume (mm³),490,92,0.158076,False
+489,fs7_vol_MaskVol_to_eTIV,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,MaskVol to eTIV ratio to estimated intracranial volume,490,92,0.158076,False
+490,fs7_vol_MaskVol,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,MaskVol volume (mm³),490,92,0.158076,False
+491,fs7_vol_TotalGrayVol,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,TotalGrayVol volume (mm³),490,92,0.158076,False
+492,fs7_vol_Left_choroid_plexus,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,Left choroid plexus volume (mm³),490,92,0.158076,False
+493,fs7_vol_Right_Inf_Lat_Vent,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,Right Inf Lat Vent volume (mm³),490,92,0.158076,False
+494,fs7_vol_Left_Pallidum,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,Left Pallidum volume (mm³),490,92,0.158076,False
+495,fs7_vol_Left_Thalamus,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,Left Thalamus volume (mm³),490,92,0.158076,False
+496,fs7_vol_Right_VentralDC,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,Right VentralDC volume (mm³),490,92,0.158076,False
+497,fs7_vol_rhCortexVol,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,rhCortexVol volume (mm³),490,92,0.158076,False
+498,fs7_vol_Right_non_WM_hypointensities,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,Right non WM hypointensities volume (mm³),490,92,0.158076,False
+499,fs7_vol_BrainSegVol_to_eTIV,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,BrainSegVol to eTIV ratio to estimated intracranial volume,490,92,0.158076,False
+500,fs7_vol_Right_Amygdala,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,Right Amygdala volume (mm³),490,92,0.158076,False
+501,fs7_vol_Left_Amygdala,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,Left Amygdala volume (mm³),490,92,0.158076,False
+502,fs7_vol_EstimatedTotalIntraCranialVol,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,EstimatedTotalIntraCranialVol volume (mm³),490,92,0.158076,False
+503,fs7_vol_4th_Ventricle,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,4th Ventricle volume (mm³),490,92,0.158076,False
+504,fs7_vol_Left_Inf_Lat_Vent,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,Left Inf Lat Vent volume (mm³),490,92,0.158076,False
+505,fs7_vol_CortexVol,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,CortexVol volume (mm³),490,92,0.158076,False
+506,fs7_vol_Right_Pallidum,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,Right Pallidum volume (mm³),490,92,0.158076,False
+507,fs7_vol_lhCortexVol,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,lhCortexVol volume (mm³),490,92,0.158076,False
+508,fs7_vol_CC_Anterior,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,CC Anterior volume (mm³),490,92,0.158076,False
+509,fs7_vol_CC_Posterior,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,CC Posterior volume (mm³),490,92,0.158076,False
+510,fs7_vol_Left_Accumbens_area,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,Left Accumbens area volume (mm³),490,92,0.158076,False
+511,fs7_vol_Right_vessel,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,Right vessel volume (mm³),490,92,0.158076,False
+512,fs7_vol_Right_Cerebellum_Cortex,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,Right Cerebellum Cortex volume (mm³),490,92,0.158076,False
+513,fs7_vol_Left_Putamen,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,Left Putamen volume (mm³),490,92,0.158076,False
+514,fs7_vol_3rd_Ventricle,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,3rd Ventricle volume (mm³),490,92,0.158076,False
+515,fs7_vol_non_WM_hypointensities,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,non WM hypointensities volume (mm³),490,92,0.158076,False
+516,fs7_vol_Right_Caudate,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,Right Caudate volume (mm³),490,92,0.158076,False
+517,fs7_vol_CC_Mid_Posterior,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,CC Mid Posterior volume (mm³),490,92,0.158076,False
+518,fs7_vol_lhSurfaceHoles,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,lhSurfaceHoles surface-hole count,490,92,0.158076,False
+519,fs7_vol_Left_Hippocampus,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,Left Hippocampus volume (mm³),490,92,0.158076,False
+520,fs7_vol_Right_Hippocampus,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,Right Hippocampus volume (mm³),490,92,0.158076,False
+521,fs7_vol_Left_Caudate,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,Left Caudate volume (mm³),490,92,0.158076,False
+522,fs7_vol_rhCerebralWhiteMatterVol,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,rhCerebralWhiteMatterVol volume (mm³),490,92,0.158076,False
+523,fs7_vol_Right_Putamen,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,Right Putamen volume (mm³),490,92,0.158076,False
+524,fs7_vol_WM_hypointensities,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,WM hypointensities volume (mm³),490,92,0.158076,False
+525,fs7_vol_Right_Accumbens_area,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,Right Accumbens area volume (mm³),490,92,0.158076,False
+526,fs7_vol_rhSurfaceHoles,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,rhSurfaceHoles surface-hole count,490,92,0.158076,False
+527,fs7_vol_lhCerebralWhiteMatterVol,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,lhCerebralWhiteMatterVol volume (mm³),490,92,0.158076,False
+528,fs7_vol_BrainSegVolNotVent,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,BrainSegVolNotVent volume (mm³),490,92,0.158076,False
+529,fs7_vol_Left_Cerebellum_White_Matter,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,Left Cerebellum White Matter volume (mm³),490,92,0.158076,False
+530,fs7_vol_Left_VentralDC,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,Left VentralDC volume (mm³),490,92,0.158076,False
+531,fs7_vol_SupraTentorialVolNotVent,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,SupraTentorialVolNotVent volume (mm³),490,92,0.158076,False
+532,fs7_vol_CC_Mid_Anterior,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,CC Mid Anterior volume (mm³),490,92,0.158076,False
+533,fs7_vol_SupraTentorialVol,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,SupraTentorialVol volume (mm³),490,92,0.158076,False
+534,fs7_vol_SubCortGrayVol,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,SubCortGrayVol volume (mm³),490,92,0.158076,False
+535,fs7_vol_Right_Thalamus,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,Right Thalamus volume (mm³),490,92,0.158076,False
+536,fs7_vol_Left_Lateral_Ventricle,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,Left Lateral Ventricle volume (mm³),490,92,0.158076,False
+537,fs7_vol_CSF,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,CSF volume (mm³),490,92,0.158076,False
+538,fs7_vol_SurfaceHoles,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,SurfaceHoles surface-hole count,490,92,0.158076,False
+539,fs7_vol_CerebralWhiteMatterVol,FreeSurfer segmentation statistics,PPMI FreeSurfer 7 ASEG,imaging,float64,CerebralWhiteMatterVol volume (mm³),490,92,0.158076,False
+540,has_fs7_vol,Availability flags,Integrated availability indicators,availability flag,int64,Availability indicator for fs7 vol,582,0,0.000000,False
+541,dat_acq_PROTOCOL,DaTSCAN acquisition metadata,PPMI DaTSCAN acquisition,imaging metadata,float64,Source-coded PROTOCOL field,531,51,0.087629,False
+542,dat_acq_PREVIOUSLY_ACQUIRED,DaTSCAN acquisition metadata,PPMI DaTSCAN acquisition,imaging metadata,float64,Previously Acquired Identifier,0,582,1.000000,True
+543,dat_acq_DATSCAN_LIGAND,DaTSCAN acquisition metadata,PPMI DaTSCAN acquisition,imaging metadata,float64,Radiopharmaceutical,0,582,1.000000,True
+544,dat_acq_DATSCAN_DATE,DaTSCAN acquisition metadata,PPMI DaTSCAN acquisition,imaging metadata,object,Date of Scan Acquisition,531,51,0.087629,False
+545,dat_acq_DATSCAN_START_TIME,DaTSCAN acquisition metadata,PPMI DaTSCAN acquisition,imaging metadata,object,SPECT Scan Start Time,531,51,0.087629,False
+546,dat_acq_DATSCAN_DATE_INJECTED,DaTSCAN acquisition metadata,PPMI DaTSCAN acquisition,imaging metadata,object,Date of Injection,531,51,0.087629,False
+547,dat_acq_DATSCAN_TIME_INJECTED,DaTSCAN acquisition metadata,PPMI DaTSCAN acquisition,imaging metadata,object,Time of Injection,531,51,0.087629,False
+548,dat_acq_DATSCAN_TOTAL_DOSE_CALC,DaTSCAN acquisition metadata,PPMI DaTSCAN acquisition,imaging metadata,float64,Decay Corrected Total Dose in MBq,0,582,1.000000,True
+549,dat_acq_DATSCAN_TOTAL_DOSE_UNIT,DaTSCAN acquisition metadata,PPMI DaTSCAN acquisition,imaging metadata,float64,Decay Corrected Total Dose in Unit,0,582,1.000000,True
+550,dat_acq_DATSCAN_IMAGE_ACCEPTABLE,DaTSCAN acquisition metadata,PPMI DaTSCAN acquisition,imaging metadata,object,Indication whether the images are acceptable for submission to image database determined by Image Quality Control,531,51,0.087629,False
+551,dat_acq_SOURCE_EVENT_ID,DaTSCAN acquisition metadata,PPMI DaTSCAN acquisition,imaging metadata,object,Source visit code retained during integration,531,51,0.087629,False
+552,dat_acq_MATCH_RULE,DaTSCAN acquisition metadata,PPMI DaTSCAN acquisition,imaging metadata,object,Source-to-baseline linkage rule recorded in the export,531,51,0.087629,False
+553,has_dat_acq,Availability flags,Integrated availability indicators,availability flag,int64,Availability indicator for dat acq,582,0,0.000000,False
+554,mri_acq_PROTOCOL,MRI acquisition metadata,PPMI MRI acquisition metadata,imaging metadata,float64,Source-coded PROTOCOL field,540,42,0.072165,False
+555,mri_acq_MRI_SCAN_DATE,MRI acquisition metadata,PPMI MRI acquisition metadata,imaging metadata,object,MRI Scan Date,540,42,0.072165,False
+556,mri_acq_MRI_SEQ_DTI,MRI acquisition metadata,PPMI MRI acquisition metadata,imaging metadata,object,Were DTI Sequences Acquired?,529,53,0.091065,False
+557,mri_acq_MRI_SEQ_RS,MRI acquisition metadata,PPMI MRI acquisition metadata,imaging metadata,object,Were Resting State fMRI Sequences Acquired?,16,566,0.972509,False
+558,mri_acq_MRI_SEQ_T1_WEIGHTED,MRI acquisition metadata,PPMI MRI acquisition metadata,imaging metadata,float64,Were T1-weighted Sequences Acquired?,0,582,1.000000,True
+559,mri_acq_MRI_SEQ_T2_WEIGHTED,MRI acquisition metadata,PPMI MRI acquisition metadata,imaging metadata,float64,Were T2-weighted Fluid Attenuated Inversion Recovery (FLAIR) Sequences Acquired?,0,582,1.000000,True
+560,mri_acq_MRI_SEQ_NM_MT,MRI acquisition metadata,PPMI MRI acquisition metadata,imaging metadata,float64,Were Neuromelanin (NM-MT) Sequences Acquired?,0,582,1.000000,True
+561,mri_acq_MRI_IMAGE_ACCEPTABLE,MRI acquisition metadata,PPMI MRI acquisition metadata,imaging metadata,float64,Indication whether the images are acceptable for submission to image database determined by Image Quality Control,0,582,1.000000,True
+562,mri_acq_EVENT_LINK_RULE,MRI acquisition metadata,PPMI MRI acquisition metadata,imaging metadata,object,Source-to-baseline linkage rule recorded in the export,540,42,0.072165,False
+563,has_mri_acq,Availability flags,Integrated availability indicators,availability flag,int64,Availability indicator for mri acq,582,0,0.000000,False
+564,dat_visit_REC_ID,DaTSCAN visit fields,PPMI DaTSCAN clinical visit log,imaging metadata,float64,Source record identifier,536,46,0.079038,False
+565,dat_visit_SUB_EVENT_ID,DaTSCAN visit fields,PPMI DaTSCAN clinical visit log,imaging metadata,float64,Substudy Visit ID,0,582,1.000000,True
+566,dat_visit_PAG_NAME,DaTSCAN visit fields,PPMI DaTSCAN clinical visit log,imaging metadata,object,Page Name,536,46,0.079038,False
+567,dat_visit_INFODT,DaTSCAN visit fields,PPMI DaTSCAN clinical visit log,imaging metadata,object,Source-coded INFODT field,487,95,0.163230,False
+568,dat_visit_OFF_SCHEDULE,DaTSCAN visit fields,PPMI DaTSCAN clinical visit log,imaging metadata,float64,Off Schedule Form,0,582,1.000000,True
+569,dat_visit_DATSCAN,DaTSCAN visit fields,PPMI DaTSCAN clinical visit log,imaging metadata,float64,Source-coded DATSCAN field,536,46,0.079038,False
+570,dat_visit_DATSCANTRC,DaTSCAN visit fields,PPMI DaTSCAN clinical visit log,imaging metadata,float64,Tracer Used,536,46,0.079038,False
+571,dat_visit_PREVDATDT,DaTSCAN visit fields,PPMI DaTSCAN clinical visit log,imaging metadata,float64,allows user to enter date of DaTscan imaging completed previously,0,582,1.000000,True
+572,dat_visit_SCNLOC,DaTSCAN visit fields,PPMI DaTSCAN clinical visit log,imaging metadata,float64,Location scan was completed,486,96,0.164948,False
+573,dat_visit_SCNINJCT,DaTSCAN visit fields,PPMI DaTSCAN clinical visit log,imaging metadata,float64,Scan injection,27,555,0.953608,False
+574,dat_visit_VSINTRPT,DaTSCAN visit fields,PPMI DaTSCAN clinical visit log,imaging metadata,float64,Visual Interpretation Report,487,95,0.163230,False
+575,dat_visit_VSRPTELG,DaTSCAN visit fields,PPMI DaTSCAN clinical visit log,imaging metadata,float64,Visual Interpretation Rpt (eligible/not),0,582,1.000000,True
+576,dat_visit_DIFFLOC,DaTSCAN visit fields,PPMI DaTSCAN clinical visit log,imaging metadata,float64,Source-coded DIFFLOC field,0,582,1.000000,True
+577,dat_visit_ORIG_ENTRY,DaTSCAN visit fields,PPMI DaTSCAN clinical visit log,imaging metadata,object,Date of original data entry,536,46,0.079038,False
+578,dat_visit_LAST_UPDATE,DaTSCAN visit fields,PPMI DaTSCAN clinical visit log,imaging metadata,object,Date of most recent update to record,536,46,0.079038,False
+579,dat_visit_SOURCE_EVENT_ID,DaTSCAN visit fields,PPMI DaTSCAN clinical visit log,imaging metadata,object,Source visit code retained during integration,536,46,0.079038,False
+580,dat_visit_MATCH_RULE,DaTSCAN visit fields,PPMI DaTSCAN clinical visit log,imaging metadata,object,Source-to-baseline linkage rule recorded in the export,536,46,0.079038,False
+581,has_dat_visit,Availability flags,Integrated availability indicators,availability flag,int64,Availability indicator for dat visit,582,0,0.000000,False
+582,dat_sbr_PROTOCOL,DaTSCAN SBR metadata,PPMI DaTSCAN quantitative SBR,imaging metadata,float64,Source-coded PROTOCOL field,293,289,0.496564,False
+583,dat_sbr_PREVIOUSLY_ACQUIRED,DaTSCAN SBR metadata,PPMI DaTSCAN quantitative SBR,imaging metadata,object,Previously Acquired Identifier,293,289,0.496564,False
+584,dat_sbr_DATSCAN_LIGAND,DaTSCAN SBR metadata,PPMI DaTSCAN quantitative SBR,imaging metadata,object,Radiopharmaceutical,293,289,0.496564,False
+585,dat_sbr_DATSCAN_DATE,DaTSCAN SBR metadata,PPMI DaTSCAN quantitative SBR,imaging metadata,object,Date of Scan Acquisition,293,289,0.496564,False
+586,dat_sbr_DATSCAN_ANALYZED,DaTSCAN SBR metadata,PPMI DaTSCAN quantitative SBR,imaging metadata,object,Was the scan able to be analyzed?,293,289,0.496564,False
+587,dat_sbr_DATSCAN_NOT_ANALYZED_REASON,DaTSCAN SBR metadata,PPMI DaTSCAN quantitative SBR,imaging metadata,float64,"If DATSCAN_ANALYZED = No, the reason the scan was unable to be analyzed",0,582,1.000000,True
+588,dat_sbr_DATSCAN_OTHER_SPECIFY,DaTSCAN SBR metadata,PPMI DaTSCAN quantitative SBR,imaging metadata,float64,"If reason scan not analyzed is ""OTHER"", specify reason the scan was not analyzed",0,582,1.000000,True
+589,dat_sbr_STRIATUM_REF_CWM,DaTSCAN quantitative SBRs,PPMI DaTSCAN quantitative SBR,measurement,float64,"Specific binding ratio for STRIATUM, referenced to cerebral white matter",293,289,0.496564,False
+590,dat_sbr_CAUDATE_REF_CWM,DaTSCAN quantitative SBRs,PPMI DaTSCAN quantitative SBR,measurement,float64,"Specific binding ratio for CAUDATE, referenced to cerebral white matter",293,289,0.496564,False
+591,dat_sbr_PUTAMEN_REF_CWM,DaTSCAN quantitative SBRs,PPMI DaTSCAN quantitative SBR,measurement,float64,"Specific binding ratio for PUTAMEN, referenced to cerebral white matter",293,289,0.496564,False
+592,dat_sbr_PRECAUDATE_REF_CWM,DaTSCAN quantitative SBRs,PPMI DaTSCAN quantitative SBR,measurement,float64,"Specific binding ratio for PRECAUDATE, referenced to cerebral white matter",293,289,0.496564,False
+593,dat_sbr_POSCAUDATE_REF_CWM,DaTSCAN quantitative SBRs,PPMI DaTSCAN quantitative SBR,measurement,float64,"Specific binding ratio for POSCAUDATE, referenced to cerebral white matter",293,289,0.496564,False
+594,dat_sbr_PRECOMMISSURAL_PUTAMEN_REF_CWM,DaTSCAN quantitative SBRs,PPMI DaTSCAN quantitative SBR,measurement,float64,"Specific binding ratio for PRECOMMISSURAL PUTAMEN, referenced to cerebral white matter",293,289,0.496564,False
+595,dat_sbr_POSCOMMISSURAL_PUTAMEN_REF_CWM,DaTSCAN quantitative SBRs,PPMI DaTSCAN quantitative SBR,measurement,float64,"Specific binding ratio for POSCOMMISSURAL PUTAMEN, referenced to cerebral white matter",293,289,0.496564,False
+596,dat_sbr_PREDORSALPUTAMEN_REF_CWM,DaTSCAN quantitative SBRs,PPMI DaTSCAN quantitative SBR,measurement,float64,"Specific binding ratio for PREDORSALPUTAMEN, referenced to cerebral white matter",293,289,0.496564,False
+597,dat_sbr_PREVENTRALPUTAMEN_REF_CWM,DaTSCAN quantitative SBRs,PPMI DaTSCAN quantitative SBR,measurement,float64,"Specific binding ratio for PREVENTRALPUTAMEN, referenced to cerebral white matter",293,289,0.496564,False
+598,dat_sbr_POSDORSALPUTAMEN_REF_CWM,DaTSCAN quantitative SBRs,PPMI DaTSCAN quantitative SBR,measurement,float64,"Specific binding ratio for POSDORSALPUTAMEN, referenced to cerebral white matter",293,289,0.496564,False
+599,dat_sbr_POSVENTRALPUTAMEN_REF_CWM,DaTSCAN quantitative SBRs,PPMI DaTSCAN quantitative SBR,measurement,float64,"Specific binding ratio for POSVENTRALPUTAMEN, referenced to cerebral white matter",293,289,0.496564,False
+600,dat_sbr_STRIATUM_L_REF_CWM,DaTSCAN quantitative SBRs,PPMI DaTSCAN quantitative SBR,measurement,float64,"Specific binding ratio for STRIATUM L, referenced to cerebral white matter",293,289,0.496564,False
+601,dat_sbr_CAUDATE_L_REF_CWM,DaTSCAN quantitative SBRs,PPMI DaTSCAN quantitative SBR,measurement,float64,"Specific binding ratio for CAUDATE L, referenced to cerebral white matter",293,289,0.496564,False
+602,dat_sbr_PUTAMEN_L_REF_CWM,DaTSCAN quantitative SBRs,PPMI DaTSCAN quantitative SBR,measurement,float64,"Specific binding ratio for PUTAMEN L, referenced to cerebral white matter",293,289,0.496564,False
+603,dat_sbr_PRECAUDATE_L_REF_CWM,DaTSCAN quantitative SBRs,PPMI DaTSCAN quantitative SBR,measurement,float64,"Specific binding ratio for PRECAUDATE L, referenced to cerebral white matter",293,289,0.496564,False
+604,dat_sbr_POSCAUDATE_L_REF_CWM,DaTSCAN quantitative SBRs,PPMI DaTSCAN quantitative SBR,measurement,float64,"Specific binding ratio for POSCAUDATE L, referenced to cerebral white matter",293,289,0.496564,False
+605,dat_sbr_PRECOMMISSURAL_PUTAMEN_L_REF_CWM,DaTSCAN quantitative SBRs,PPMI DaTSCAN quantitative SBR,measurement,float64,"Specific binding ratio for PRECOMMISSURAL PUTAMEN L, referenced to cerebral white matter",293,289,0.496564,False
+606,dat_sbr_POSCOMMISSURAL_PUTAMEN_L_REF_CWM,DaTSCAN quantitative SBRs,PPMI DaTSCAN quantitative SBR,measurement,float64,"Specific binding ratio for POSCOMMISSURAL PUTAMEN L, referenced to cerebral white matter",293,289,0.496564,False
+607,dat_sbr_PREDORSALPUTAMEN_L_REF_CWM,DaTSCAN quantitative SBRs,PPMI DaTSCAN quantitative SBR,measurement,float64,"Specific binding ratio for PREDORSALPUTAMEN L, referenced to cerebral white matter",293,289,0.496564,False
+608,dat_sbr_PREVENTRALPUTAMEN_L_REF_CWM,DaTSCAN quantitative SBRs,PPMI DaTSCAN quantitative SBR,measurement,float64,"Specific binding ratio for PREVENTRALPUTAMEN L, referenced to cerebral white matter",293,289,0.496564,False
+609,dat_sbr_POSDORSALPUTAMEN_L_REF_CWM,DaTSCAN quantitative SBRs,PPMI DaTSCAN quantitative SBR,measurement,float64,"Specific binding ratio for POSDORSALPUTAMEN L, referenced to cerebral white matter",293,289,0.496564,False
+610,dat_sbr_POSVENTRALPUTAMEN_L_REF_CWM,DaTSCAN quantitative SBRs,PPMI DaTSCAN quantitative SBR,measurement,float64,"Specific binding ratio for POSVENTRALPUTAMEN L, referenced to cerebral white matter",293,289,0.496564,False
+611,dat_sbr_STRIATUM_R_REF_CWM,DaTSCAN quantitative SBRs,PPMI DaTSCAN quantitative SBR,measurement,float64,"Specific binding ratio for STRIATUM R, referenced to cerebral white matter",293,289,0.496564,False
+612,dat_sbr_CAUDATE_R_REF_CWM,DaTSCAN quantitative SBRs,PPMI DaTSCAN quantitative SBR,measurement,float64,"Specific binding ratio for CAUDATE R, referenced to cerebral white matter",293,289,0.496564,False
+613,dat_sbr_PUTAMEN_R_REF_CWM,DaTSCAN quantitative SBRs,PPMI DaTSCAN quantitative SBR,measurement,float64,"Specific binding ratio for PUTAMEN R, referenced to cerebral white matter",293,289,0.496564,False
+614,dat_sbr_PRECAUDATE_R_REF_CWM,DaTSCAN quantitative SBRs,PPMI DaTSCAN quantitative SBR,measurement,float64,"Specific binding ratio for PRECAUDATE R, referenced to cerebral white matter",293,289,0.496564,False
+615,dat_sbr_POSCAUDATE_R_REF_CWM,DaTSCAN quantitative SBRs,PPMI DaTSCAN quantitative SBR,measurement,float64,"Specific binding ratio for POSCAUDATE R, referenced to cerebral white matter",293,289,0.496564,False
+616,dat_sbr_PRECOMMISSURAL_PUTAMEN_R_REF_CWM,DaTSCAN quantitative SBRs,PPMI DaTSCAN quantitative SBR,measurement,float64,"Specific binding ratio for PRECOMMISSURAL PUTAMEN R, referenced to cerebral white matter",293,289,0.496564,False
+617,dat_sbr_POSCOMMISSURAL_PUTAMEN_R_REF_CWM,DaTSCAN quantitative SBRs,PPMI DaTSCAN quantitative SBR,measurement,float64,"Specific binding ratio for POSCOMMISSURAL PUTAMEN R, referenced to cerebral white matter",293,289,0.496564,False
+618,dat_sbr_PREDORSALPUTAMEN_R_REF_CWM,DaTSCAN quantitative SBRs,PPMI DaTSCAN quantitative SBR,measurement,float64,"Specific binding ratio for PREDORSALPUTAMEN R, referenced to cerebral white matter",293,289,0.496564,False
+619,dat_sbr_PREVENTRALPUTAMEN_R_REF_CWM,DaTSCAN quantitative SBRs,PPMI DaTSCAN quantitative SBR,measurement,float64,"Specific binding ratio for PREVENTRALPUTAMEN R, referenced to cerebral white matter",293,289,0.496564,False
+620,dat_sbr_POSDORSALPUTAMEN_R_REF_CWM,DaTSCAN quantitative SBRs,PPMI DaTSCAN quantitative SBR,measurement,float64,"Specific binding ratio for POSDORSALPUTAMEN R, referenced to cerebral white matter",293,289,0.496564,False
+621,dat_sbr_POSVENTRALPUTAMEN_R_REF_CWM,DaTSCAN quantitative SBRs,PPMI DaTSCAN quantitative SBR,measurement,float64,"Specific binding ratio for POSVENTRALPUTAMEN R, referenced to cerebral white matter",293,289,0.496564,False
+622,dat_sbr_SOURCE_EVENT_ID,DaTSCAN SBR metadata,PPMI DaTSCAN quantitative SBR,imaging metadata,object,Source visit code retained during integration,293,289,0.496564,False
+623,dat_sbr_MATCH_RULE,DaTSCAN SBR metadata,PPMI DaTSCAN quantitative SBR,imaging metadata,object,Source-to-baseline linkage rule recorded in the export,293,289,0.496564,False
+624,has_dat_sbr,Availability flags,Integrated availability indicators,availability flag,int64,Availability indicator for dat sbr,582,0,0.000000,False
+625,mri_visit_REC_ID,MRI visit fields,PPMI MRI clinical visit log,imaging metadata,float64,Source record identifier,579,3,0.005155,False
+626,mri_visit_PAG_NAME,MRI visit fields,PPMI MRI clinical visit log,imaging metadata,object,Page Name,579,3,0.005155,False
+627,mri_visit_INFODT,MRI visit fields,PPMI MRI clinical visit log,imaging metadata,object,Source-coded INFODT field,542,40,0.068729,False
+628,mri_visit_OFF_SCHEDULE,MRI visit fields,PPMI MRI clinical visit log,imaging metadata,float64,Off Schedule Form,0,582,1.000000,True
+629,mri_visit_MRICMPLT,MRI visit fields,PPMI MRI clinical visit log,imaging metadata,float64,Brain MRI was completed,579,3,0.005155,False
+630,mri_visit_MRIWDTI,MRI visit fields,PPMI MRI clinical visit log,imaging metadata,float64,DTI MRI Scan,539,43,0.073883,False
+631,mri_visit_MRIWRSS,MRI visit fields,PPMI MRI clinical visit log,imaging metadata,float64,MRI with resting state sequences,213,369,0.634021,False
+632,mri_visit_MRIRSLT,MRI visit fields,PPMI MRI clinical visit log,imaging metadata,float64,MRI results,534,48,0.082474,False
+633,mri_visit_MRIRSSDF,MRI visit fields,PPMI MRI clinical visit log,imaging metadata,float64,MRI resting state seq-diff day PDmed use,0,582,1.000000,True
+634,mri_visit_ORIG_ENTRY,MRI visit fields,PPMI MRI clinical visit log,imaging metadata,object,Date of original data entry,579,3,0.005155,False
+635,mri_visit_LAST_UPDATE,MRI visit fields,PPMI MRI clinical visit log,imaging metadata,object,Date of most recent update to record,579,3,0.005155,False
+636,has_mri_visit,Availability flags,Integrated availability indicators,availability flag,int64,Availability indicator for mri visit,582,0,0.000000,False
+637,updrs3_off_REC_ID,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,Source record identifier,0,582,1.000000,True
+638,updrs3_off_PAG_NAME,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,Page Name,0,582,1.000000,True
+639,updrs3_off_INFODT,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,Source-coded INFODT field,0,582,1.000000,True
+640,updrs3_off_PDTRTMNT,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,Is the participant on medication or receiving deep brain stimulation for treating the symptoms of Parkinsons disease?,0,582,1.000000,True
+641,updrs3_off_PDSTATE,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,Which functional state is the participant currently in?,0,582,1.000000,True
+642,updrs3_off_HRPOSTMED,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,Hours between last dose of PD medication and NUPDRS3 exam,0,582,1.000000,True
+643,updrs3_off_HRDBSON,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,Hours between DBS device turned on and NUPDRS3 exam,0,582,1.000000,True
+644,updrs3_off_HRDBSOFF,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,Hours between DBS device turned off and NUPDRS3 exam,0,582,1.000000,True
+645,updrs3_off_PDMEDYN,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,Source-coded PDMEDYN field,0,582,1.000000,True
+646,updrs3_off_DBSYN,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,Does participant have DBS,0,582,1.000000,True
+647,updrs3_off_ONOFFORDER,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,First Part III exam OFF or ON,0,582,1.000000,True
+648,updrs3_off_OFFEXAM,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,OFF exam performed,0,582,1.000000,True
+649,updrs3_off_OFFNORSN,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,Reason OFF exam not performed,0,582,1.000000,True
+650,updrs3_off_DBSOFFYN,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,Was DBS turned off at the appropriate time?,0,582,1.000000,True
+651,updrs3_off_DBSOFFTM,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,Time DBS turned off before OFF exam,0,582,1.000000,True
+652,updrs3_off_ONEXAM,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,ON exam performed,0,582,1.000000,True
+653,updrs3_off_ONNORSN,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,Reason ON exam not performed,0,582,1.000000,True
+654,updrs3_off_HIFUYN,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,Has the participant had high-intensity focused ultrasound?,0,582,1.000000,True
+655,updrs3_off_DBSONYN,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,Was DBS turned on at the appropriate time?,0,582,1.000000,True
+656,updrs3_off_DBSONTM,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,Time DBS turned on before ON exam,0,582,1.000000,True
+657,updrs3_off_PDMEDDT,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,Source-coded PDMEDDT field,0,582,1.000000,True
+658,updrs3_off_PDMEDTM,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,Source-coded PDMEDTM field,0,582,1.000000,True
+659,updrs3_off_EXAMDT,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,Date exam was administered,0,582,1.000000,True
+660,updrs3_off_EXAMTM,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,Time exam was administered,0,582,1.000000,True
+661,updrs3_off_NP3SPCH,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,3.1 SPEECH,0,582,1.000000,True
+662,updrs3_off_NP3FACXP,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,3.2 FACIAL EXPRESSION,0,582,1.000000,True
+663,updrs3_off_NP3RIGN,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,3.3a RIGIDITY - Neck,0,582,1.000000,True
+664,updrs3_off_NP3RIGRU,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,3.3b RIGIDITY - RUE,0,582,1.000000,True
+665,updrs3_off_NP3RIGLU,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,3.3c RIGIDITY - LUE,0,582,1.000000,True
+666,updrs3_off_NP3RIGRL,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,3.3d RIGIDITY - RLE,0,582,1.000000,True
+667,updrs3_off_NP3RIGLL,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,3.3e RIGIDITY - LLE,0,582,1.000000,True
+668,updrs3_off_NP3FTAPR,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,3.4a FINGER TAPPING - Right Hand,0,582,1.000000,True
+669,updrs3_off_NP3FTAPL,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,3.4b FINGER TAPPING - Left Hand,0,582,1.000000,True
+670,updrs3_off_NP3HMOVR,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,3.5a HAND MOVEMENTS - Right Hand,0,582,1.000000,True
+671,updrs3_off_NP3HMOVL,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,3.5b HAND MOVEMENTS - Left Hand,0,582,1.000000,True
+672,updrs3_off_NP3PRSPR,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,3.6a PRONATION-SUPINATION - Right Hand,0,582,1.000000,True
+673,updrs3_off_NP3PRSPL,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,3.6b PRONATION-SUPINATION - Left Hand,0,582,1.000000,True
+674,updrs3_off_NP3TTAPR,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,3.7a TOE TAPPING - Right foot,0,582,1.000000,True
+675,updrs3_off_NP3TTAPL,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,3.7b TOE TAPPING - Left foot,0,582,1.000000,True
+676,updrs3_off_NP3LGAGR,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,3.8a LEG AGILITY - Right leg,0,582,1.000000,True
+677,updrs3_off_NP3LGAGL,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,3.8b LEG AGILITY - Left leg,0,582,1.000000,True
+678,updrs3_off_NP3RISNG,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,3.9 ARISING FROM CHAIR,0,582,1.000000,True
+679,updrs3_off_NP3GAIT,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,3.10 GAIT,0,582,1.000000,True
+680,updrs3_off_NP3FRZGT,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,3.11 FREEZING OF GAIT,0,582,1.000000,True
+681,updrs3_off_NP3PSTBL,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,3.12 POSTURAL STABILITY,0,582,1.000000,True
+682,updrs3_off_NP3POSTR,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,3.13 POSTURE,0,582,1.000000,True
+683,updrs3_off_NP3BRADY,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,3.14 GLOBAL SPONTANEITY OF MOVEMENT,0,582,1.000000,True
+684,updrs3_off_NP3PTRMR,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,3.15a POSTURAL TREMOR - Right Hand,0,582,1.000000,True
+685,updrs3_off_NP3PTRML,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,3.15b POSTURAL TREMOR - Left hand,0,582,1.000000,True
+686,updrs3_off_NP3KTRMR,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,3.16a KINETIC TREMOR - Right hand,0,582,1.000000,True
+687,updrs3_off_NP3KTRML,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,3.16b KINETIC TREMOR - Left hand,0,582,1.000000,True
+688,updrs3_off_NP3RTARU,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,3.17a REST TREMOR AMPLITUDE - RUE,0,582,1.000000,True
+689,updrs3_off_NP3RTALU,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,3.17b REST TREMOR AMPLITUDE - LUE,0,582,1.000000,True
+690,updrs3_off_NP3RTARL,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,3.17c REST TREMOR AMPLITUDE - RLE,0,582,1.000000,True
+691,updrs3_off_NP3RTALL,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,3.17d REST TREMOR AMPLITUDE - LLE,0,582,1.000000,True
+692,updrs3_off_NP3RTALJ,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,3.17e REST TREMOR AMPLITUDE - Lip/jaw,0,582,1.000000,True
+693,updrs3_off_NP3RTCON,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,3.18 CONSTANCY OF REST TREMOR,0,582,1.000000,True
+694,updrs3_off_NP3TOT,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,MDS-UPDRS Part III Total Score,0,582,1.000000,True
+695,updrs3_off_DYSKPRES,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,3.19 Were dyskinesias present,0,582,1.000000,True
+696,updrs3_off_DYSKIRAT,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,3.20 Did movements interfere with rating,0,582,1.000000,True
+697,updrs3_off_NHY,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,3.21 HOEHN AND YAHR STAGE,0,582,1.000000,True
+698,updrs3_off_ORIG_ENTRY,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,Date of original data entry,0,582,1.000000,True
+699,updrs3_off_LAST_UPDATE,MDS-UPDRS Part III OFF block,PPMI MDS-UPDRS Part III (off block),clinical,float64,Date of most recent update to record,0,582,1.000000,True
+700,has_updrs3_off,Availability flags,Integrated availability indicators,availability flag,int64,Availability indicator for updrs3 off,582,0,0.000000,False
+701,updrs3_on_REC_ID,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,Source record identifier,0,582,1.000000,True
+702,updrs3_on_PAG_NAME,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,Page Name,0,582,1.000000,True
+703,updrs3_on_INFODT,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,Source-coded INFODT field,0,582,1.000000,True
+704,updrs3_on_PDTRTMNT,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,Is the participant on medication or receiving deep brain stimulation for treating the symptoms of Parkinsons disease?,0,582,1.000000,True
+705,updrs3_on_PDSTATE,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,Which functional state is the participant currently in?,0,582,1.000000,True
+706,updrs3_on_HRPOSTMED,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,Hours between last dose of PD medication and NUPDRS3 exam,0,582,1.000000,True
+707,updrs3_on_HRDBSON,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,Hours between DBS device turned on and NUPDRS3 exam,0,582,1.000000,True
+708,updrs3_on_HRDBSOFF,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,Hours between DBS device turned off and NUPDRS3 exam,0,582,1.000000,True
+709,updrs3_on_PDMEDYN,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,Source-coded PDMEDYN field,0,582,1.000000,True
+710,updrs3_on_DBSYN,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,Does participant have DBS,0,582,1.000000,True
+711,updrs3_on_ONOFFORDER,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,First Part III exam OFF or ON,0,582,1.000000,True
+712,updrs3_on_OFFEXAM,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,OFF exam performed,0,582,1.000000,True
+713,updrs3_on_OFFNORSN,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,Reason OFF exam not performed,0,582,1.000000,True
+714,updrs3_on_DBSOFFYN,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,Was DBS turned off at the appropriate time?,0,582,1.000000,True
+715,updrs3_on_DBSOFFTM,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,Time DBS turned off before OFF exam,0,582,1.000000,True
+716,updrs3_on_ONEXAM,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,ON exam performed,0,582,1.000000,True
+717,updrs3_on_ONNORSN,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,Reason ON exam not performed,0,582,1.000000,True
+718,updrs3_on_HIFUYN,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,Has the participant had high-intensity focused ultrasound?,0,582,1.000000,True
+719,updrs3_on_DBSONYN,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,Was DBS turned on at the appropriate time?,0,582,1.000000,True
+720,updrs3_on_DBSONTM,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,Time DBS turned on before ON exam,0,582,1.000000,True
+721,updrs3_on_PDMEDDT,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,Source-coded PDMEDDT field,0,582,1.000000,True
+722,updrs3_on_PDMEDTM,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,Source-coded PDMEDTM field,0,582,1.000000,True
+723,updrs3_on_EXAMDT,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,Date exam was administered,0,582,1.000000,True
+724,updrs3_on_EXAMTM,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,Time exam was administered,0,582,1.000000,True
+725,updrs3_on_NP3SPCH,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,3.1 SPEECH,0,582,1.000000,True
+726,updrs3_on_NP3FACXP,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,3.2 FACIAL EXPRESSION,0,582,1.000000,True
+727,updrs3_on_NP3RIGN,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,3.3a RIGIDITY - Neck,0,582,1.000000,True
+728,updrs3_on_NP3RIGRU,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,3.3b RIGIDITY - RUE,0,582,1.000000,True
+729,updrs3_on_NP3RIGLU,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,3.3c RIGIDITY - LUE,0,582,1.000000,True
+730,updrs3_on_NP3RIGRL,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,3.3d RIGIDITY - RLE,0,582,1.000000,True
+731,updrs3_on_NP3RIGLL,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,3.3e RIGIDITY - LLE,0,582,1.000000,True
+732,updrs3_on_NP3FTAPR,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,3.4a FINGER TAPPING - Right Hand,0,582,1.000000,True
+733,updrs3_on_NP3FTAPL,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,3.4b FINGER TAPPING - Left Hand,0,582,1.000000,True
+734,updrs3_on_NP3HMOVR,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,3.5a HAND MOVEMENTS - Right Hand,0,582,1.000000,True
+735,updrs3_on_NP3HMOVL,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,3.5b HAND MOVEMENTS - Left Hand,0,582,1.000000,True
+736,updrs3_on_NP3PRSPR,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,3.6a PRONATION-SUPINATION - Right Hand,0,582,1.000000,True
+737,updrs3_on_NP3PRSPL,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,3.6b PRONATION-SUPINATION - Left Hand,0,582,1.000000,True
+738,updrs3_on_NP3TTAPR,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,3.7a TOE TAPPING - Right foot,0,582,1.000000,True
+739,updrs3_on_NP3TTAPL,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,3.7b TOE TAPPING - Left foot,0,582,1.000000,True
+740,updrs3_on_NP3LGAGR,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,3.8a LEG AGILITY - Right leg,0,582,1.000000,True
+741,updrs3_on_NP3LGAGL,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,3.8b LEG AGILITY - Left leg,0,582,1.000000,True
+742,updrs3_on_NP3RISNG,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,3.9 ARISING FROM CHAIR,0,582,1.000000,True
+743,updrs3_on_NP3GAIT,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,3.10 GAIT,0,582,1.000000,True
+744,updrs3_on_NP3FRZGT,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,3.11 FREEZING OF GAIT,0,582,1.000000,True
+745,updrs3_on_NP3PSTBL,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,3.12 POSTURAL STABILITY,0,582,1.000000,True
+746,updrs3_on_NP3POSTR,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,3.13 POSTURE,0,582,1.000000,True
+747,updrs3_on_NP3BRADY,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,3.14 GLOBAL SPONTANEITY OF MOVEMENT,0,582,1.000000,True
+748,updrs3_on_NP3PTRMR,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,3.15a POSTURAL TREMOR - Right Hand,0,582,1.000000,True
+749,updrs3_on_NP3PTRML,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,3.15b POSTURAL TREMOR - Left hand,0,582,1.000000,True
+750,updrs3_on_NP3KTRMR,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,3.16a KINETIC TREMOR - Right hand,0,582,1.000000,True
+751,updrs3_on_NP3KTRML,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,3.16b KINETIC TREMOR - Left hand,0,582,1.000000,True
+752,updrs3_on_NP3RTARU,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,3.17a REST TREMOR AMPLITUDE - RUE,0,582,1.000000,True
+753,updrs3_on_NP3RTALU,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,3.17b REST TREMOR AMPLITUDE - LUE,0,582,1.000000,True
+754,updrs3_on_NP3RTARL,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,3.17c REST TREMOR AMPLITUDE - RLE,0,582,1.000000,True
+755,updrs3_on_NP3RTALL,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,3.17d REST TREMOR AMPLITUDE - LLE,0,582,1.000000,True
+756,updrs3_on_NP3RTALJ,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,3.17e REST TREMOR AMPLITUDE - Lip/jaw,0,582,1.000000,True
+757,updrs3_on_NP3RTCON,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,3.18 CONSTANCY OF REST TREMOR,0,582,1.000000,True
+758,updrs3_on_NP3TOT,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,MDS-UPDRS Part III Total Score,0,582,1.000000,True
+759,updrs3_on_DYSKPRES,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,3.19 Were dyskinesias present,0,582,1.000000,True
+760,updrs3_on_DYSKIRAT,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,3.20 Did movements interfere with rating,0,582,1.000000,True
+761,updrs3_on_NHY,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,3.21 HOEHN AND YAHR STAGE,0,582,1.000000,True
+762,updrs3_on_ORIG_ENTRY,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,Date of original data entry,0,582,1.000000,True
+763,updrs3_on_LAST_UPDATE,MDS-UPDRS Part III ON block,PPMI MDS-UPDRS Part III (on block),clinical,float64,Date of most recent update to record,0,582,1.000000,True
+764,has_updrs3_on,Availability flags,Integrated availability indicators,availability flag,int64,Availability indicator for updrs3 on,582,0,0.000000,False
+765,updrs3_unspecified_REC_ID,MDS-UPDRS Part III unspecified other fields,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,Source record identifier,581,1,0.001718,False
+766,updrs3_unspecified_PAG_NAME,MDS-UPDRS Part III unspecified other fields,PPMI MDS-UPDRS Part III (unspecified block),clinical,object,Page Name,581,1,0.001718,False
+767,updrs3_unspecified_INFODT,MDS-UPDRS Part III unspecified other fields,PPMI MDS-UPDRS Part III (unspecified block),clinical,object,Source-coded INFODT field,581,1,0.001718,False
+768,updrs3_unspecified_PDTRTMNT,MDS-UPDRS Part III unspecified other fields,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,Is the participant on medication or receiving deep brain stimulation for treating the symptoms of Parkinsons disease?,390,192,0.329897,False
+769,updrs3_unspecified_PDSTATE,MDS-UPDRS Part III unspecified other fields,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,Which functional state is the participant currently in?,0,582,1.000000,True
+770,updrs3_unspecified_HRPOSTMED,MDS-UPDRS Part III unspecified other fields,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,Hours between last dose of PD medication and NUPDRS3 exam,0,582,1.000000,True
+771,updrs3_unspecified_HRDBSON,MDS-UPDRS Part III unspecified other fields,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,Hours between DBS device turned on and NUPDRS3 exam,0,582,1.000000,True
+772,updrs3_unspecified_HRDBSOFF,MDS-UPDRS Part III unspecified other fields,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,Hours between DBS device turned off and NUPDRS3 exam,0,582,1.000000,True
+773,updrs3_unspecified_PDMEDYN,MDS-UPDRS Part III unspecified other fields,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,Source-coded PDMEDYN field,390,192,0.329897,False
+774,updrs3_unspecified_DBSYN,MDS-UPDRS Part III unspecified other fields,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,Does participant have DBS,581,1,0.001718,False
+775,updrs3_unspecified_ONOFFORDER,MDS-UPDRS Part III unspecified other fields,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,First Part III exam OFF or ON,0,582,1.000000,True
+776,updrs3_unspecified_OFFEXAM,MDS-UPDRS Part III unspecified other fields,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,OFF exam performed,0,582,1.000000,True
+777,updrs3_unspecified_OFFNORSN,MDS-UPDRS Part III unspecified other fields,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,Reason OFF exam not performed,0,582,1.000000,True
+778,updrs3_unspecified_DBSOFFYN,MDS-UPDRS Part III unspecified other fields,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,Was DBS turned off at the appropriate time?,0,582,1.000000,True
+779,updrs3_unspecified_DBSOFFTM,MDS-UPDRS Part III unspecified other fields,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,Time DBS turned off before OFF exam,0,582,1.000000,True
+780,updrs3_unspecified_ONEXAM,MDS-UPDRS Part III unspecified other fields,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,ON exam performed,0,582,1.000000,True
+781,updrs3_unspecified_ONNORSN,MDS-UPDRS Part III unspecified other fields,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,Reason ON exam not performed,0,582,1.000000,True
+782,updrs3_unspecified_HIFUYN,MDS-UPDRS Part III unspecified other fields,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,Has the participant had high-intensity focused ultrasound?,0,582,1.000000,True
+783,updrs3_unspecified_DBSONYN,MDS-UPDRS Part III unspecified other fields,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,Was DBS turned on at the appropriate time?,0,582,1.000000,True
+784,updrs3_unspecified_DBSONTM,MDS-UPDRS Part III unspecified other fields,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,Time DBS turned on before ON exam,0,582,1.000000,True
+785,updrs3_unspecified_PDMEDDT,MDS-UPDRS Part III unspecified other fields,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,Source-coded PDMEDDT field,0,582,1.000000,True
+786,updrs3_unspecified_PDMEDTM,MDS-UPDRS Part III unspecified other fields,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,Source-coded PDMEDTM field,0,582,1.000000,True
+787,updrs3_unspecified_EXAMDT,MDS-UPDRS Part III unspecified other fields,PPMI MDS-UPDRS Part III (unspecified block),clinical,object,Date exam was administered,581,1,0.001718,False
+788,updrs3_unspecified_EXAMTM,MDS-UPDRS Part III unspecified other fields,PPMI MDS-UPDRS Part III (unspecified block),clinical,object,Time exam was administered,581,1,0.001718,False
+789,updrs3_unspecified_NP3SPCH,MDS-UPDRS Part III unspecified items and total,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,3.1 SPEECH,581,1,0.001718,False
+790,updrs3_unspecified_NP3FACXP,MDS-UPDRS Part III unspecified items and total,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,3.2 FACIAL EXPRESSION,581,1,0.001718,False
+791,updrs3_unspecified_NP3RIGN,MDS-UPDRS Part III unspecified items and total,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,3.3a RIGIDITY - Neck,581,1,0.001718,False
+792,updrs3_unspecified_NP3RIGRU,MDS-UPDRS Part III unspecified items and total,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,3.3b RIGIDITY - RUE,581,1,0.001718,False
+793,updrs3_unspecified_NP3RIGLU,MDS-UPDRS Part III unspecified items and total,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,3.3c RIGIDITY - LUE,581,1,0.001718,False
+794,updrs3_unspecified_NP3RIGRL,MDS-UPDRS Part III unspecified items and total,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,3.3d RIGIDITY - RLE,581,1,0.001718,False
+795,updrs3_unspecified_NP3RIGLL,MDS-UPDRS Part III unspecified items and total,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,3.3e RIGIDITY - LLE,581,1,0.001718,False
+796,updrs3_unspecified_NP3FTAPR,MDS-UPDRS Part III unspecified items and total,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,3.4a FINGER TAPPING - Right Hand,581,1,0.001718,False
+797,updrs3_unspecified_NP3FTAPL,MDS-UPDRS Part III unspecified items and total,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,3.4b FINGER TAPPING - Left Hand,580,2,0.003436,False
+798,updrs3_unspecified_NP3HMOVR,MDS-UPDRS Part III unspecified items and total,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,3.5a HAND MOVEMENTS - Right Hand,581,1,0.001718,False
+799,updrs3_unspecified_NP3HMOVL,MDS-UPDRS Part III unspecified items and total,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,3.5b HAND MOVEMENTS - Left Hand,580,2,0.003436,False
+800,updrs3_unspecified_NP3PRSPR,MDS-UPDRS Part III unspecified items and total,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,3.6a PRONATION-SUPINATION - Right Hand,581,1,0.001718,False
+801,updrs3_unspecified_NP3PRSPL,MDS-UPDRS Part III unspecified items and total,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,3.6b PRONATION-SUPINATION - Left Hand,581,1,0.001718,False
+802,updrs3_unspecified_NP3TTAPR,MDS-UPDRS Part III unspecified items and total,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,3.7a TOE TAPPING - Right foot,581,1,0.001718,False
+803,updrs3_unspecified_NP3TTAPL,MDS-UPDRS Part III unspecified items and total,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,3.7b TOE TAPPING - Left foot,581,1,0.001718,False
+804,updrs3_unspecified_NP3LGAGR,MDS-UPDRS Part III unspecified items and total,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,3.8a LEG AGILITY - Right leg,581,1,0.001718,False
+805,updrs3_unspecified_NP3LGAGL,MDS-UPDRS Part III unspecified items and total,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,3.8b LEG AGILITY - Left leg,581,1,0.001718,False
+806,updrs3_unspecified_NP3RISNG,MDS-UPDRS Part III unspecified items and total,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,3.9 ARISING FROM CHAIR,581,1,0.001718,False
+807,updrs3_unspecified_NP3GAIT,MDS-UPDRS Part III unspecified items and total,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,3.10 GAIT,581,1,0.001718,False
+808,updrs3_unspecified_NP3FRZGT,MDS-UPDRS Part III unspecified items and total,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,3.11 FREEZING OF GAIT,581,1,0.001718,False
+809,updrs3_unspecified_NP3PSTBL,MDS-UPDRS Part III unspecified items and total,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,3.12 POSTURAL STABILITY,581,1,0.001718,False
+810,updrs3_unspecified_NP3POSTR,MDS-UPDRS Part III unspecified items and total,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,3.13 POSTURE,581,1,0.001718,False
+811,updrs3_unspecified_NP3BRADY,MDS-UPDRS Part III unspecified items and total,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,3.14 GLOBAL SPONTANEITY OF MOVEMENT,581,1,0.001718,False
+812,updrs3_unspecified_NP3PTRMR,MDS-UPDRS Part III unspecified items and total,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,3.15a POSTURAL TREMOR - Right Hand,581,1,0.001718,False
+813,updrs3_unspecified_NP3PTRML,MDS-UPDRS Part III unspecified items and total,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,3.15b POSTURAL TREMOR - Left hand,580,2,0.003436,False
+814,updrs3_unspecified_NP3KTRMR,MDS-UPDRS Part III unspecified items and total,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,3.16a KINETIC TREMOR - Right hand,581,1,0.001718,False
+815,updrs3_unspecified_NP3KTRML,MDS-UPDRS Part III unspecified items and total,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,3.16b KINETIC TREMOR - Left hand,581,1,0.001718,False
+816,updrs3_unspecified_NP3RTARU,MDS-UPDRS Part III unspecified items and total,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,3.17a REST TREMOR AMPLITUDE - RUE,581,1,0.001718,False
+817,updrs3_unspecified_NP3RTALU,MDS-UPDRS Part III unspecified items and total,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,3.17b REST TREMOR AMPLITUDE - LUE,581,1,0.001718,False
+818,updrs3_unspecified_NP3RTARL,MDS-UPDRS Part III unspecified items and total,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,3.17c REST TREMOR AMPLITUDE - RLE,581,1,0.001718,False
+819,updrs3_unspecified_NP3RTALL,MDS-UPDRS Part III unspecified items and total,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,3.17d REST TREMOR AMPLITUDE - LLE,581,1,0.001718,False
+820,updrs3_unspecified_NP3RTALJ,MDS-UPDRS Part III unspecified items and total,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,3.17e REST TREMOR AMPLITUDE - Lip/jaw,581,1,0.001718,False
+821,updrs3_unspecified_NP3RTCON,MDS-UPDRS Part III unspecified items and total,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,3.18 CONSTANCY OF REST TREMOR,581,1,0.001718,False
+822,updrs3_unspecified_NP3TOT,MDS-UPDRS Part III unspecified items and total,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,MDS-UPDRS Part III Total Score,580,2,0.003436,False
+823,updrs3_unspecified_DYSKPRES,MDS-UPDRS Part III unspecified other fields,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,3.19 Were dyskinesias present,581,1,0.001718,False
+824,updrs3_unspecified_DYSKIRAT,MDS-UPDRS Part III unspecified other fields,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,3.20 Did movements interfere with rating,1,581,0.998282,False
+825,updrs3_unspecified_NHY,MDS-UPDRS Part III unspecified other fields,PPMI MDS-UPDRS Part III (unspecified block),clinical,float64,3.21 HOEHN AND YAHR STAGE,581,1,0.001718,False
+826,updrs3_unspecified_ORIG_ENTRY,MDS-UPDRS Part III unspecified other fields,PPMI MDS-UPDRS Part III (unspecified block),clinical,object,Date of original data entry,581,1,0.001718,False
+827,updrs3_unspecified_LAST_UPDATE,MDS-UPDRS Part III unspecified other fields,PPMI MDS-UPDRS Part III (unspecified block),clinical,object,Date of most recent update to record,581,1,0.001718,False
+828,has_updrs3_unspecified,Availability flags,Integrated availability indicators,availability flag,int64,Availability indicator for updrs3 unspecified,582,0,0.000000,False
+829,dat_visual_PROTOCOL,DaTSCAN visual interpretation and metadata,PPMI DaTSCAN visual interpretation,imaging metadata,float64,Source-coded PROTOCOL field,531,51,0.087629,False
+830,dat_visual_DATSCAN_LIGAND,DaTSCAN visual interpretation and metadata,PPMI DaTSCAN visual interpretation,imaging metadata,float64,Radiopharmaceutical,0,582,1.000000,True
+831,dat_visual_DATSCAN_VISINTRP,DaTSCAN visual interpretation and metadata,PPMI DaTSCAN visual interpretation,imaging metadata,object,Overall Majority Read Visual Interpretation Result,531,51,0.087629,False
+832,dat_visual_DATSCAN_DATE,DaTSCAN visual interpretation and metadata,PPMI DaTSCAN visual interpretation,imaging metadata,object,Date of Scan Acquisition,531,51,0.087629,False
+833,dat_visual_SOURCE_EVENT_ID,DaTSCAN visual interpretation and metadata,PPMI DaTSCAN visual interpretation,imaging metadata,object,Source visit code retained during integration,531,51,0.087629,False
+834,dat_visual_MATCH_RULE,DaTSCAN visual interpretation and metadata,PPMI DaTSCAN visual interpretation,imaging metadata,object,Source-to-baseline linkage rule recorded in the export,531,51,0.087629,False
+835,has_dat_visual,Availability flags,Integrated availability indicators,availability flag,int64,Availability indicator for dat visual,582,0,0.000000,False
+836,dti_E1_SN_ROI1,DTI values,PPMI DTI regions of interest,imaging,float64,"Diffusion tensor eigenvalue 1, substantia nigra region 1",174,408,0.701031,False
+837,dti_E1_SN_ROI2,DTI values,PPMI DTI regions of interest,imaging,float64,"Diffusion tensor eigenvalue 1, substantia nigra region 2",174,408,0.701031,False
+838,dti_E1_SN_ROI3,DTI values,PPMI DTI regions of interest,imaging,float64,"Diffusion tensor eigenvalue 1, substantia nigra region 3",174,408,0.701031,False
+839,dti_E1_SN_ROI4,DTI values,PPMI DTI regions of interest,imaging,float64,"Diffusion tensor eigenvalue 1, substantia nigra region 4",174,408,0.701031,False
+840,dti_E1_SN_ROI5,DTI values,PPMI DTI regions of interest,imaging,float64,"Diffusion tensor eigenvalue 1, substantia nigra region 5",174,408,0.701031,False
+841,dti_E1_SN_ROI6,DTI values,PPMI DTI regions of interest,imaging,float64,"Diffusion tensor eigenvalue 1, substantia nigra region 6",174,408,0.701031,False
+842,dti_E1_SN_REF1,DTI values,PPMI DTI regions of interest,imaging,float64,"Diffusion tensor eigenvalue 1, cerebral peduncle reference 1",174,408,0.701031,False
+843,dti_E1_SN_REF2,DTI values,PPMI DTI regions of interest,imaging,float64,"Diffusion tensor eigenvalue 1, cerebral peduncle reference 2",174,408,0.701031,False
+844,has_dti_E1_SN,Availability flags,Integrated availability indicators,availability flag,float64,"Availability indicator for dti E1 SN (1 when present, missing otherwise)",174,408,0.701031,False
+845,dti_E2_SN_ROI1,DTI values,PPMI DTI regions of interest,imaging,float64,"Diffusion tensor eigenvalue 2, substantia nigra region 1",174,408,0.701031,False
+846,dti_E2_SN_ROI2,DTI values,PPMI DTI regions of interest,imaging,float64,"Diffusion tensor eigenvalue 2, substantia nigra region 2",174,408,0.701031,False
+847,dti_E2_SN_ROI3,DTI values,PPMI DTI regions of interest,imaging,float64,"Diffusion tensor eigenvalue 2, substantia nigra region 3",174,408,0.701031,False
+848,dti_E2_SN_ROI4,DTI values,PPMI DTI regions of interest,imaging,float64,"Diffusion tensor eigenvalue 2, substantia nigra region 4",174,408,0.701031,False
+849,dti_E2_SN_ROI5,DTI values,PPMI DTI regions of interest,imaging,float64,"Diffusion tensor eigenvalue 2, substantia nigra region 5",174,408,0.701031,False
+850,dti_E2_SN_ROI6,DTI values,PPMI DTI regions of interest,imaging,float64,"Diffusion tensor eigenvalue 2, substantia nigra region 6",174,408,0.701031,False
+851,dti_E2_SN_REF1,DTI values,PPMI DTI regions of interest,imaging,float64,"Diffusion tensor eigenvalue 2, cerebral peduncle reference 1",174,408,0.701031,False
+852,dti_E2_SN_REF2,DTI values,PPMI DTI regions of interest,imaging,float64,"Diffusion tensor eigenvalue 2, cerebral peduncle reference 2",174,408,0.701031,False
+853,has_dti_E2_SN,Availability flags,Integrated availability indicators,availability flag,float64,"Availability indicator for dti E2 SN (1 when present, missing otherwise)",174,408,0.701031,False
+854,dti_E3_SN_ROI1,DTI values,PPMI DTI regions of interest,imaging,float64,"Diffusion tensor eigenvalue 3, substantia nigra region 1",174,408,0.701031,False
+855,dti_E3_SN_ROI2,DTI values,PPMI DTI regions of interest,imaging,float64,"Diffusion tensor eigenvalue 3, substantia nigra region 2",174,408,0.701031,False
+856,dti_E3_SN_ROI3,DTI values,PPMI DTI regions of interest,imaging,float64,"Diffusion tensor eigenvalue 3, substantia nigra region 3",174,408,0.701031,False
+857,dti_E3_SN_ROI4,DTI values,PPMI DTI regions of interest,imaging,float64,"Diffusion tensor eigenvalue 3, substantia nigra region 4",174,408,0.701031,False
+858,dti_E3_SN_ROI5,DTI values,PPMI DTI regions of interest,imaging,float64,"Diffusion tensor eigenvalue 3, substantia nigra region 5",174,408,0.701031,False
+859,dti_E3_SN_ROI6,DTI values,PPMI DTI regions of interest,imaging,float64,"Diffusion tensor eigenvalue 3, substantia nigra region 6",174,408,0.701031,False
+860,dti_E3_SN_REF1,DTI values,PPMI DTI regions of interest,imaging,float64,"Diffusion tensor eigenvalue 3, cerebral peduncle reference 1",174,408,0.701031,False
+861,dti_E3_SN_REF2,DTI values,PPMI DTI regions of interest,imaging,float64,"Diffusion tensor eigenvalue 3, cerebral peduncle reference 2",174,408,0.701031,False
+862,has_dti_E3_SN,Availability flags,Integrated availability indicators,availability flag,float64,"Availability indicator for dti E3 SN (1 when present, missing otherwise)",174,408,0.701031,False
+863,dti_FA_SN_ROI1,DTI values,PPMI DTI regions of interest,imaging,float64,"Fractional anisotropy, substantia nigra region 1",174,408,0.701031,False
+864,dti_FA_SN_ROI2,DTI values,PPMI DTI regions of interest,imaging,float64,"Fractional anisotropy, substantia nigra region 2",174,408,0.701031,False
+865,dti_FA_SN_ROI3,DTI values,PPMI DTI regions of interest,imaging,float64,"Fractional anisotropy, substantia nigra region 3",174,408,0.701031,False
+866,dti_FA_SN_ROI4,DTI values,PPMI DTI regions of interest,imaging,float64,"Fractional anisotropy, substantia nigra region 4",174,408,0.701031,False
+867,dti_FA_SN_ROI5,DTI values,PPMI DTI regions of interest,imaging,float64,"Fractional anisotropy, substantia nigra region 5",174,408,0.701031,False
+868,dti_FA_SN_ROI6,DTI values,PPMI DTI regions of interest,imaging,float64,"Fractional anisotropy, substantia nigra region 6",174,408,0.701031,False
+869,dti_FA_SN_REF1,DTI values,PPMI DTI regions of interest,imaging,float64,"Fractional anisotropy, cerebral peduncle reference 1",174,408,0.701031,False
+870,dti_FA_SN_REF2,DTI values,PPMI DTI regions of interest,imaging,float64,"Fractional anisotropy, cerebral peduncle reference 2",174,408,0.701031,False
+871,has_dti_FA_SN,Availability flags,Integrated availability indicators,availability flag,float64,"Availability indicator for dti FA SN (1 when present, missing otherwise)",174,408,0.701031,False
+872,has_dti,Availability flags,Integrated availability indicators,availability flag,int64,Availability indicator for dti,582,0,0.000000,False
+873,has_motor_assessment,Availability flags,Integrated availability indicators,availability flag,int64,Availability indicator for motor assessment,582,0,0.000000,False
+874,has_nonmotor_or_daily_living,Availability flags,Integrated availability indicators,availability flag,int64,Availability indicator for nonmotor or daily living,582,0,0.000000,False
+875,has_mri_measure,Availability flags,Integrated availability indicators,availability flag,int64,Availability indicator for mri measure,582,0,0.000000,False
+876,has_dat_scan_result,Availability flags,Integrated availability indicators,availability flag,int64,Availability indicator for dat scan result,582,0,0.000000,False
+877,has_core_modalities,Availability flags,Integrated availability indicators,availability flag,int64,Availability indicator for core modalities,582,0,0.000000,False
+878,has_core_modalities_and_prs,Availability flags,Integrated availability indicators,availability flag,int64,Availability indicator for core modalities and prs,582,0,0.000000,False

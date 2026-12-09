@@ -1,36 +1,37 @@
-# PPMI Baseline Multimodal — PD Classification
+# PPMI baseline multimodal PD classification
 
-Cross-sectional PD vs Control classification using the PPMI baseline multimodal dataset. The dataset is not included in this repository; it is available to approved researchers through the [PPMI data access portal](https://www.ppmi-info.org/access-data-specimens/download-data).
+An exploratory study of cross-sectional Parkinson’s disease (PD) versus Control classification. The custom integrated extract has 582 participants (393 PD and 189 Control) and 878 columns. Approved researchers can request the underlying source data through PPMI. The integrated CSV is a project artifact kept outside this repository. [PPMI data access](https://www.ppmi-info.org/access-data-specimens/download-data)
 
-## Repository structure
+## Dataset and selected features
 
-```
-ppmi/
-├── dataset/        Structural description of the baseline multimodal CSV
-└── experiments/    Model training notebooks and results
-```
+Coverage refers to the 582-participant extract. The table covers the feature groups relevant to the two classification settings.
 
-## Dataset
+| Feature group | Available features | Used in Setting A | Dataset coverage |
+|---|---:|---:|---:|
+| RNA expression | 12 | 12 | 100% |
+| PRS scores, PCs and dosages | 106 | 11 | 98.1% |
+| Genetic variants | 72 | 72 | 97.6%* |
+| DaTSCAN SBR | 33 | 11 | 50.3% |
+| FreeSurfer segmentation statistics | 64 | 16 | 84.2% |
+| FreeSurfer surface area | 70 | 0 | 84.2% |
+| FreeSurfer cortical thickness | 70 | 0 | 84.2% |
+| DTI | 32 | 24 | 29.9% |
+| MDS-UPDRS III unspecified ratings and total | 34 | 33 | 99.8%* |
+| **Selected features** | | **179** | |
 
-582 PPMI participants at baseline (393 PD, 189 Control). Seven modalities:
+\* Variant coverage counts participants with at least one observed dosage. MDS-UPDRS coverage counts participants with an assessment record, including records with incomplete scores.
 
-| Modality | Features | Coverage |
-|---|---|---|
-| RNA expression | 12 shortlisted genes | ~100% |
-| Polygenic risk scores | 106 (scores, PCs, per-SNP) | ~100% |
-| Genetic variants | 72 SNPs (allele dosage 0/1/2) | ~100% |
-| DaTSCAN SBR ratios | 11 regional ratios | 50% |
-| FreeSurfer 7 MRI volumes | 64 regional volumes | 84% |
-| DTI substantia nigra ROIs | 24 diffusion metrics | 30% |
-| UPDRS3 motor scores | 33 items | ~100% |
+The dataset documentation covers the full schema, linkage rules, known provenance gaps and aggregate figures. [Dataset overview](dataset/baseline_dataset_overview.md) · [878-column dictionary](dataset/column_dictionary.csv) · [Integration provenance](dataset/integration_provenance.md)
 
-The `dataset/` folder contains a full structural study of the CSV (column groups, dtypes, missingness, value ranges) with accompanying visualisations.
+## Balanced pilot
 
-## Experiments
+The follow-up uses sex-matched random undersampling to construct a balanced cohort of 189 PD and 189 Control participants. Both settings use the same participants and splits.
 
-`experiments/balanced_pd_classification.ipynb` — balanced-cohort PD vs Control classification. Downsamples the majority class to 189:189 to remove class imbalance before evaluating XGBoost, LightGBM, Random Forest, Logistic Regression, TransTab (supervised + VPCL contrastive), and TabPFN across two feature settings:
+- **Setting A** uses all seven selected feature groups, including DaTSCAN, motor ratings and shortlisted RNA.
+- **Setting B** uses four selected feature groups (PRS, variants, structural MRI and DTI). It excludes the identified diagnostic proxies and shortlisted RNA.
 
-- **Setting A** — all seven modalities (includes DaTSCAN and motor scores as diagnostic proxies)
-- **Setting B** — genetics and imaging only (PRS, variants, MRI volumes, DTI; no diagnostic proxies)
+The experiments folder documents the earlier pilot, the executed follow-up, model configurations, uncertainty and reproduction steps. [Experiments and results](experiments/README.md) · [Executed notebook](experiments/balanced_pd_classification.ipynb) · [Aggregate metrics](experiments/aggregate_results.csv)
 
-Notebooks were run on Kaggle (Python 3.13, GPU T4).
+## Data use
+
+Keep participant-level inputs, outputs and trained model artifacts in environments permitted by the applicable PPMI terms. Any future software license must apply only to original project code. PPMI controls access to and redistribution of study data and participant-derived records. [PPMI Data Use Agreement](https://www.ppmi-info.org/sites/default/files/docs/ppmi-data-use-agreement.pdf) · [PPMI guidance and publication policy](https://www.ppmi-info.org/access-data-specimens/guidance-resources)
